@@ -677,6 +677,20 @@ mark { background: var(--accent-soft); color: var(--ink); border-radius: 2px; pa
 .starter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 @media print { #view-starters { display: none !important; } }
 
+/* ---------- unit guide ---------- */
+.guide-faction { display: grid; gap: 10px; margin: 16px 0; padding: 18px; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+.guide-head { display: flex; gap: 14px; align-items: center; }
+.guide-head > div { display: grid; gap: 2px; min-width: 0; }
+.guide-head h2 { margin: 0; font-family: var(--font-head); font-size: 26px; text-transform: uppercase; letter-spacing: .03em; line-height: 1.1; }
+.guide-sub { font-size: 15px; color: var(--muted); }
+.guide-style { margin: 0; max-width: 70ch; }
+.guide-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr)); }
+.guide-unit > header { justify-content: space-between; align-items: flex-start; flex-wrap: wrap; }
+.guide-unit > header > div { margin-left: 0; }
+.guide-text { margin: 0; font-size: 15px; line-height: 1.5; }
+.guide-role { white-space: nowrap; }
+@media print { #view-units { display: none !important; } }
+
 /* ---------- rules index ---------- */
 #rules-body { display: grid; gap: 4px; }
 .ri-letter { margin: 14px 0 4px; font-family: var(--font-head); font-size: 22px; letter-spacing: .06em; color: var(--accent); border-bottom: 1px solid var(--line); }

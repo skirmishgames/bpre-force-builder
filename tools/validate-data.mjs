@@ -248,7 +248,7 @@ for (const c of D.cards || []) {
     if (!I || !Array.isArray(I.sections)) err('intro: data/intro.js must set window.BPRE_INTRO with sections');
     else {
       const seenIds = new Set();
-      const views = ['build', 'intro', 'starters', 'reference', 'rules', 'factions'];
+      const views = ['build', 'intro', 'starters', 'units', 'reference', 'rules', 'factions', 'about'];
       const defs = (list, tag) => { for (const it of list || []) if (!it.term || !it.text) err(`intro ${tag}: every item needs a term and text`); };
       for (const sec of I.sections) {
         const tag = `"${sec.id || sec.title}"`;
@@ -262,6 +262,32 @@ for (const c of D.cards || []) {
       for (const fid of Object.keys(I.factions || {})) if (!(D.factions || []).some((f) => f.id === fid)) err(`intro: unknown faction "${fid}"`);
       for (const f of D.factions || []) if (!(I.factions || {})[f.id]) warn(`intro: no one-line summary for ${f.name}`);
       console.log(`${I.sections.length} introduction sections checked.`);
+    }
+  }
+}
+
+// ---- unit guide ----
+{
+  const gp = join(root, 'data', 'unit-guide.js');
+  if (!existsSync(gp)) warn('unit guide: data/unit-guide.js not found');
+  else {
+    const sb = { window: {} };
+    vm.runInNewContext(readFileSync(gp, 'utf8'), sb, { filename: 'data/unit-guide.js' });
+    const G = sb.window.BPRE_UNIT_GUIDE;
+    if (!G || !G.units) err('unit guide: data/unit-guide.js must set window.BPRE_UNIT_GUIDE with units');
+    else {
+      const unitIds = new Set((D.units || []).map((u) => u.id));
+      for (const id of Object.keys(G.units)) if (!unitIds.has(id)) err(`unit guide: unknown unit "${id}"`);
+      for (const u of D.units || []) {
+        const g = G.units[u.id];
+        if (!g) { err(`unit guide: no entry for ${u.name} (${u.id})`); continue; }
+        for (const k of ['role', 'who', 'use']) if (!g[k] || typeof g[k] !== 'string') err(`unit guide "${u.id}": missing ${k}`);
+        for (const k of ['who', 'use', 'watch']) if (g[k] && g[k].length > 600) warn(`unit guide "${u.id}": ${k} is long, keep it short`);
+        for (const k of ['who', 'use', 'watch']) if (g[k] && /\u2014|\u2013/.test(g[k])) warn(`unit guide "${u.id}": ${k} has a dash character`);
+      }
+      for (const fid of Object.keys(G.factions || {})) if (!(D.factions || []).some((f) => f.id === fid)) err(`unit guide: unknown faction "${fid}"`);
+      for (const f of D.factions || []) if (!(G.factions || {})[f.id] || !G.factions[f.id].style) warn(`unit guide: no style line for ${f.name}`);
+      console.log(`${Object.keys(G.units).length} unit guide entries checked.`);
     }
   }
 }

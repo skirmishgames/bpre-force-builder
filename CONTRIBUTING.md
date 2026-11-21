@@ -108,6 +108,17 @@ The page new players see first. It is a short summary in plain English, not a co
 
 `node tools/validate-data.mjs` checks the structure. Keep the facts in line with the books and the Quick reference.
 
+## Unit guide (`data/unit-guide.js`)
+
+A short summary of every unit: who they are, the best way to use them and what to watch for. It summarises the card in plain English and does not copy it, so check any new text against the unit card.
+
+- `factions` has a `style` line per faction id, shown above the units.
+- `units` has one entry per unit id from `data.js`: `role` (a few words), `who`, `use` and an optional `watch`.
+- Cost, move, the one-per limit and the Fires cards a unit brings are read from `data.js`, so do not repeat them.
+- Keep each part to two or three sentences. State only what the card says or what follows from it.
+
+`node tools/validate-data.mjs` fails if a unit has no entry or an entry points at an unknown unit.
+
 ## Rules index (`data/rules-index.js`)
 
 A searchable list of keywords with the book and page to read. It points to the rule and does not reproduce it, so keep notes short and in your own words.

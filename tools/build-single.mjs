@@ -16,6 +16,7 @@ html = html.replace('<script src="data/data.js"></script>', () => `<script>\n${g
 html = html.replace('<script src="data/reference.js"></script>', () => `<script>\n${guard(read('data/reference.js'))}\n</script>`);
 html = html.replace('<script src="data/intro.js"></script>', () => `<script>\n${guard(read('data/intro.js'))}\n</script>`);
 html = html.replace('<script src="data/starters.js"></script>', () => `<script>\n${guard(read('data/starters.js'))}\n</script>`);
+html = html.replace('<script src="data/unit-guide.js"></script>', () => `<script>\n${guard(read('data/unit-guide.js'))}\n</script>`);
 html = html.replace('<script src="data/rules-index.js"></script>', () => `<script>\n${guard(read('data/rules-index.js'))}\n</script>`);
 html = html.replace('<script src="js/app.js"></script>', () => `<script>\n${guard(read('js/app.js'))}\n</script>`);
 // Inline images so the single file works offline.
