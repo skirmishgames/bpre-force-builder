@@ -186,7 +186,12 @@
 <main class="view ref-view" id="view-units" hidden>
   <div class="ref-head">
     <h1 class="ref-title">Unit guide</h1>
-    <p class="ref-sub">Pick a faction to see who each unit is and where to use it. These are short summaries of the unit cards, so check the card for the exact rules.</p>
+    <p class="ref-sub">Pick a faction to see who each unit is and where to use it, or search every faction at once. These are short summaries of the unit cards, so check the card for the exact rules.</p>
+    <label class="ref-search" for="units-search">
+      <span class="sr-only">Search units</span>
+      <input id="units-search" type="search" placeholder="Search a unit or a word: Enabler, grenade, doors, Glint..." autocomplete="off">
+    </label>
+    <p class="ref-sub" id="units-count" aria-live="polite"></p>
   </div>
   <div id="units-body"></div>
 </main>
@@ -275,6 +280,6 @@
 <script src="data/starters.js?v=9106a682"></script>
 <script src="data/unit-guide.js?v=72e847d1"></script>
 <script src="data/rules-index.js?v=09267ebf"></script>
-<script src="js/app.js?v=b61918f5"></script>
+<script src="js/app.js?v=b1a865c4"></script>
 </body>
 </html>

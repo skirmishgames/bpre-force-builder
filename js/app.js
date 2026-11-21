@@ -855,25 +855,49 @@
     var box = $('#units-body');
     if (!box) return;
     if (!UG || !UG.units) { box.innerHTML = '<div class="empty">Unit guide content is missing (data/unit-guide.js).</div>'; return; }
+    var raw = ($('#units-search').value || '').trim();
+    var q = normKey(raw);
+    var words = q ? q.split(' ') : [];
+    var searching = words.length > 0;
     var f = FACTIONS[ui.guideFaction] || D.factions[0];
     var chips = '<div class="chips" role="group" aria-label="Choose a faction">' + D.factions.map(function (x) {
-      return '<button type="button" class="chip chip-emblem" aria-pressed="' + (x.id === f.id) + '" data-action="guide-faction" data-id="' + esc(x.id) + '">' + emblem(x.id, 'emblem-xs') + esc(x.name) + '</button>';
+      return '<button type="button" class="chip chip-emblem" aria-pressed="' + (!searching && x.id === f.id) + '" data-action="guide-faction" data-id="' + esc(x.id) + '">' + emblem(x.id, 'emblem-xs') + esc(x.name) + '</button>';
     }).join('') + '</div>';
-    var fg = (UG.factions || {})[f.id] || {};
-    var allies = (f.allies || []).map(function (id) { return FACTIONS[id] ? FACTIONS[id].name : id; });
-    var blocked = (D.incompatible || []).filter(function (p) { return p.indexOf(f.id) !== -1; }).map(function (p) { var o = p[0] === f.id ? p[1] : p[0]; return FACTIONS[o] ? FACTIONS[o].name : o; });
-    var head = '<header class="guide-head">' + emblem(f.id, 'emblem-lg') + '<div><span class="bloc-name">' + esc(f.bloc || '') + '</span><h2>' + esc(f.name) + '</h2>' +
-      '<span class="guide-sub">' + esc(f.subtitle || '') + '</span></div></header>' +
-      (fg.style ? '<p class="guide-style">' + esc(fg.style) + '</p>' : '') +
-      '<div class="starter-tags">' + (allies.length ? '<span class="turn-chip on">Can team with ' + allies.map(esc).join(' or ') + '</span>' : '') +
-      (blocked.length ? '<span class="turn-chip">Never with ' + blocked.map(esc).join(', ') + '</span>' : '') + '</div>';
     var setOrder = D.sets.map(function (s) { return s.id; });
-    var units = D.units.filter(function (u) { return u.faction === f.id; }).sort(function (a, b) { return setOrder.indexOf(a.set) - setOrder.indexOf(b.set); });
+    var facOrder = D.factions.map(function (x) { return x.id; });
+    var head = '';
+    var units;
+    if (searching) {
+      units = D.units.filter(function (u) {
+        var g = UG.units[u.id] || {};
+        var hay = normKey([u.name, FACTIONS[u.faction].name, SETS[u.set].name, g.role, g.who, g.use, g.watch, u.notes].join(' '));
+        return words.every(function (w) { return hay.indexOf(w) !== -1; });
+      });
+      // Name matches first, then by faction and set.
+      units.sort(function (a, b) {
+        var an = normKey(a.name).indexOf(q) !== -1 ? 0 : 1, bn = normKey(b.name).indexOf(q) !== -1 ? 0 : 1;
+        return an - bn || facOrder.indexOf(a.faction) - facOrder.indexOf(b.faction) || setOrder.indexOf(a.set) - setOrder.indexOf(b.set);
+      });
+      $('#units-count').textContent = units.length + ' of ' + D.units.length + ' units match across all factions';
+    } else {
+      $('#units-count').textContent = '';
+      var fg = (UG.factions || {})[f.id] || {};
+      var allies = (f.allies || []).map(function (id) { return FACTIONS[id] ? FACTIONS[id].name : id; });
+      var blocked = (D.incompatible || []).filter(function (p) { return p.indexOf(f.id) !== -1; }).map(function (p) { var o = p[0] === f.id ? p[1] : p[0]; return FACTIONS[o] ? FACTIONS[o].name : o; });
+      head = '<section class="guide-faction"><header class="guide-head">' + emblem(f.id, 'emblem-lg') + '<div><span class="bloc-name">' + esc(f.bloc || '') + '</span><h2>' + esc(f.name) + '</h2>' +
+        '<span class="guide-sub">' + esc(f.subtitle || '') + '</span></div></header>' +
+        (fg.style ? '<p class="guide-style">' + esc(fg.style) + '</p>' : '') +
+        '<div class="starter-tags">' + (allies.length ? '<span class="turn-chip on">Can team with ' + allies.map(esc).join(' or ') + '</span>' : '') +
+        (blocked.length ? '<span class="turn-chip">Never with ' + blocked.map(esc).join(', ') + '</span>' : '') + '</div></section>';
+      units = D.units.filter(function (u) { return u.faction === f.id; }).sort(function (a, b) { return setOrder.indexOf(a.set) - setOrder.indexOf(b.set); });
+    }
+    if (!units.length) { box.innerHTML = chips + '<div class="empty">No unit matches "' + esc(raw) + '". Try a shorter word.</div>'; return; }
     var cards = units.map(function (u) {
       var g = UG.units[u.id] || {};
       var fires = (u.fires || []).filter(function (x) { return CARDS[x.card]; }).map(function (x) { return x.count + '× ' + CARDS[x.card].name; });
+      var label = (searching ? FACTIONS[u.faction].name + ' · ' : '') + SETS[u.set].name;
       return '<article class="starter guide-unit" id="u-' + esc(u.id) + '">' +
-        '<header><div><span class="bloc-name">' + esc(SETS[u.set].name) + '</span><h2>' + esc(u.name) + '</h2></div>' +
+        '<header><div><span class="bloc-name">' + esc(label) + '</span><h2>' + highlight(u.name, q) + '</h2></div>' +
         (g.role ? '<span class="turn-chip on guide-role">' + esc(g.role) + '</span>' : '') + '</header>' +
         '<div class="starter-tags"><span class="turn-chip"><b class="mono">' + u.cost + '</b> ' + PL + '</span>' +
         (u.move ? '<span class="turn-chip">Move <b class="mono">' + u.move + '"</b></span>' : '') +
@@ -884,7 +908,7 @@
         (g.watch ? '<div><h3>Watch out for</h3><p class="guide-text">' + esc(g.watch) + '</p></div>' : '') +
         '</article>';
     }).join('');
-    box.innerHTML = chips + '<section class="guide-faction">' + head + '</section><div class="starter-grid guide-grid">' + cards + '</div>';
+    box.innerHTML = chips + head + '<div class="starter-grid guide-grid">' + cards + '</div>';
   }
 
   // ---------- rules index ----------
@@ -1218,7 +1242,7 @@
       if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
     'rules-book': function (id) { ui.ruleBook = id; renderRulesIndex(); },
-    'guide-faction': function (id) { ui.guideFaction = id; renderUnitGuide(); },
+    'guide-faction': function (id) { ui.guideFaction = id; $('#units-search').value = ''; renderUnitGuide(); },
     'starter-faction': function (id) { ui.starterFaction = id; renderStarters(); },
     'starter-mode': function (id) { ui.starterMode = id; renderStarters(); },
     'load-starter': function (id) {
@@ -1437,6 +1461,7 @@
   applyTheme(currentTheme());
   $('#ref-search').addEventListener('input', renderReference);
   $('#rules-search').addEventListener('input', renderRulesIndex);
+  $('#units-search').addEventListener('input', renderUnitGuide);
   var startView = (location.hash || '').replace('#', '');
   if (VIEWS.indexOf(startView) === -1) startView = (IN && !storage.get(LS_INTRO, false) && !modelCount(state)) ? 'intro' : 'build';
   setView(startView, true);
