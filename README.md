@@ -78,6 +78,10 @@ Each card has a `text` field that the app shows when a player taps **Full effect
 
 A community tool for the Black Powder Red Earth Patreon, made with permission from Echelon Software. Black Powder Red Earth and all related names and marks belong to Echelon Software. Buy the game: [blackpowderredearth.com](https://blackpowderredearth.com/).
 
+## Contact
+
+Questions, bug reports or ideas: skirmishgames.app@gmail.com. Made by [Ivan](https://boardgamegeek.com/profile/slyfoxbgg).
+
 ## License
 
 Code is MIT licensed. See [LICENSE](LICENSE).
