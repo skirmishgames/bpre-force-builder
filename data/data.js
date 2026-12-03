@@ -19,6 +19,7 @@ window.BPRE_DATA = {
   repoUrl: "https://github.com/justadude-g/bpre-force-builder",
   // Link in the top bar so players can switch to the sister tool. Change the url if the site moves.
   otherGame: { name: "NearPresent", url: "https://nearpresent.skirmishgames.app/" },
+  artCredit: "Art: Echelon Software, from the Black Powder Red Earth rulebooks.",
 
   sets: [
     { id: "core", name: "Core Set", short: "Core" },
@@ -105,34 +106,48 @@ window.BPRE_DATA = {
   // A force is one faction plus at most one ally.
   //   emblem:  square image shown on buttons, cards and the Factions page
   //   tagline, lore: shown on the Factions page
+  //   art:     faction art (800w and 1600w JPEGs) for the Build cards, Introduction hero and Factions banner.
+  //            pos is the CSS object-position that keeps the figure in frame; source is the book it came from.
+  //   banner:  optional wider art for the Factions banner; otherwise art is used, framed by bannerPos.
+  //   photo:   optional model photo { sm, lg, alt, caption } shown on the Factions page.
   factions: [
     {
       id: "cts", name: "Crisis Troop Scorch", subtitle: "Cold Harbor contractors", bloc: "Cold Harbor bloc", allies: ["nitto"],
       emblem: "assets/factions/cts.png",
+      art: { sm: "assets/art/cts-800.jpg", lg: "assets/art/cts-1600.jpg", alt: "Two Crisis Troop Scorch warfighters in gas masks with glowing red night-vision goggles, painted art", pos: "50% 30%", source: "Core Set, Warfighter Units" },
+      banner: { sm: "assets/art/cts-banner-800.jpg", lg: "assets/art/cts-banner-1600.jpg", alt: "Crisis Troop Scorch kill team advancing in a line, painted art", pos: "50% 40%" },
       tagline: "Western special operations contractors",
       lore: "Cold Harbor's contract kill teams, forward deployed from combat outposts Torch and White Birch either side of Jadid. Special Purpose Force 6 embeds with client forces inside the city, advising on internal defense and running protection details for ministry officials. Night raids, dead checks, no prisoners."
     },
     {
       id: "nitto", name: "00 Unit Nitto", subtitle: "Awbari Border Protection", bloc: "Cold Harbor bloc", allies: ["cts"],
       emblem: "assets/factions/nitto.png",
+      art: { sm: "assets/art/nitto-800.jpg", lg: "assets/art/nitto-1600.jpg", alt: "Two 00 Unit Nitto operators with rifles under blue and red light, painted art", pos: "60% 25%", source: "Spearhead, Battle of the Jadid Salient" },
+      bannerPos: "60% 22%",
       tagline: "State strike unit, indiscriminate and extrajudicial",
       lore: "A national strike unit answering to the Awbari National Directorate of Intelligence, built to pursue and interdict extremists crossing from Qasra. It opened its account in 2025 at the Awbari holding center, where rather than retake a compound full of dead hostages the team leader simply dropped it with thermobaric UAS."
     },
     {
       id: "hongbin", name: "Hongbin", subtitle: "Kinetic Forces / Alloy Security", bloc: "Hongbin bloc", allies: ["aayari", "spear"],
       emblem: "assets/factions/hongbin.png",
+      art: { sm: "assets/art/hongbin-800.jpg", lg: "assets/art/hongbin-1600.jpg", alt: "Hongbin Merc Grenadier with a grenade launcher against a burning skyline, painted art", pos: "40% 20%", source: "Phase Line, Merc Grenadier" },
+      bannerPos: "45% 18%",
       tagline: "Corporate mercenaries, in it for the margin",
       lore: "Officially protection officers guarding company sites and assets. In practice a battalion of PLAN marine veterans and North Korean special operations personnel, leased to Chinese foreign intelligence, running a ground force of Syrian mercenaries. Calculating, profitable, and content to spend proxy lives to protect its own."
     },
     {
       id: "aayari", name: "Aayari Network", subtitle: "The Aayari Guard", bloc: "Hongbin bloc", allies: ["hongbin"],
       emblem: "assets/factions/aayari.png",
+      art: { sm: "assets/art/aayari-800.jpg", lg: "assets/art/aayari-1600.jpg", alt: "Aayari Network Assistant PKM Gunner, face wrapped, slung with ammunition belts, painted art", pos: "50% 20%", source: "Phase Line, Assistant PKM Gunner" },
+      bannerPos: "50% 22%",
       tagline: "Jihadist network fighting as Hongbin's proxy",
       lore: "Drawn from the secret police and republican guards of the pre-Arab Spring order, the Network supplies Hongbin with bodies. Muhtasib sappers storm positions and detonate their vests on the survivors; Shurta screen the advance and are spent freely. Hongbin sends them into close combat with Scorch teams and shoots from cover behind them."
     },
     {
       id: "spear", name: "SPEAR Brigade", subtitle: "Qasran special mission unit", bloc: "Hongbin bloc", allies: ["hongbin"],
       emblem: "assets/factions/spear.png",
+      art: { sm: "assets/art/spear-800.jpg", lg: "assets/art/spear-1600.jpg", alt: "SPEAR Brigade operator in a gas mask and night-vision goggles, painted art", pos: "60% 40%", source: "Spearhead, SPEAR Brigade" },
+      bannerPos: "60% 40%",
       tagline: "Qasran marauders with electronic warfare",
       lore: "Recruited only from commandos and special forces and built as infiltration marauders. Backpack cognitive jammers classify enemy emitters on the fly and can hijack a remote pilot's signal outright, blinding opposing drones. SPEAR isolates an area, works it over with kinetic UAS swarms, then walks a kill team onto the objective.",
       note: "SPEAR and the Aayari Network never share a battlespace. If one earns reinforcements, the other can only come on once the first is wiped out."

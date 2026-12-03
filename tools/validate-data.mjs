@@ -72,6 +72,15 @@ for (const m of D.modes || []) {
 for (const f of D.factions || []) {
   if (f.emblem && !existsSync(join(root, f.emblem))) err(`faction "${f.id}": emblem file "${f.emblem}" not found`);
   if (!f.emblem) warn(`faction "${f.id}" has no emblem`);
+  for (const k of ['art', 'banner', 'photo']) {
+    const a = f[k];
+    if (!a) continue;
+    for (const s of ['sm', 'lg']) {
+      if (!a[s]) err(`faction "${f.id}": ${k}.${s} is missing`);
+      else if (!existsSync(join(root, a[s]))) err(`faction "${f.id}": ${k} file "${a[s]}" not found`);
+    }
+    if (!a.alt) warn(`faction "${f.id}": ${k} has no alt text`);
+  }
   for (const a of f.allies || []) {
     if (!factions.has(a)) err(`faction "${f.id}": unknown ally "${a}"`);
     else if (!(D.factions.find((x) => x.id === a).allies || []).includes(f.id)) warn(`faction "${f.id}" lists "${a}" as an ally, but not the other way round`);

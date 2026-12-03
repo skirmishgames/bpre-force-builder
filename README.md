@@ -23,7 +23,7 @@ Once GitHub Pages is on (see below), the app lives at:
 https://justadude-g.github.io/bpre-force-builder/
 ```
 
-To run it offline, download `dist/bpre-force-builder.html` and open it. It is the whole app in one file.
+To run it offline, download `dist/bpre-force-builder.html` and open it. It is the whole app in one file. The faction art is the exception: the single file loads it from the live site, so it only shows when you are online.
 
 ## Put it on GitHub
 
@@ -54,6 +54,7 @@ To run it offline, download `dist/bpre-force-builder.html` and open it. It is th
 | `data/starters.js` | Starter forces for new players |
 | `data/rules-index.js` | Rules index: keywords, books and page numbers |
 | `assets/factions/` | Faction emblems |
+| `assets/art/` | Faction art from the rulebooks (Echelon Software), 800px and 1600px wide |
 | `assets/icons/` | Site icon (SVG source plus PNG sizes) |
 | `tools/validate-data.mjs` | Checks the data file for mistakes |
 | `tools/build-single.mjs` | Rebuilds `dist/bpre-force-builder.html` |
@@ -76,7 +77,7 @@ Each card has a `text` field that the app shows when a player taps **Full effect
 
 ## Permission and credits
 
-A community tool for the Black Powder Red Earth Patreon, made with permission from Echelon Software. Black Powder Red Earth and all related names and marks belong to Echelon Software. Buy the game: [blackpowderredearth.com](https://blackpowderredearth.com/).
+A community tool for the Black Powder Red Earth Patreon, made with permission from Echelon Software. Black Powder Red Earth and all related names, marks and art belong to Echelon Software. The art in `assets/art/` is Echelon Software's and is not covered by this repository's licence. Buy the game: [blackpowderredearth.com](https://blackpowderredearth.com/).
 
 ## Contact
 

@@ -44,6 +44,11 @@ The top-level `qrf` object sets the QRF discount and minimum cost.
 | `note` | Optional restriction shown to the player |
 | `emblem` | Square transparent PNG in `assets/factions/`. Only its shape is used; the app draws it in the text color |
 | `tagline`, `lore` | Shown on the Factions page |
+| `art` | Faction art `{ sm, lg, alt, pos, source }`: an 800px and a 1600px wide JPEG in `assets/art/`. `pos` is the CSS object-position that keeps the figure in frame. Used on the Build faction cards, the Introduction hero (the first faction of each bloc) and the Factions banner |
+| `banner`, `bannerPos` | Optional wider art for the Factions banner, or just a different framing of `art` |
+| `photo` | Optional model photo `{ sm, lg, alt, caption }`, shown on the Factions page |
+
+Faction art belongs to Echelon Software. The single-file build loads `assets/art/` from the live site rather than inlining it, so keep the live site up to date when you add art.
 
 The top-level `incompatible` list holds faction pairs that can never be in one force, such as `["spear", "aayari"]`. It overrides `allies`.
 

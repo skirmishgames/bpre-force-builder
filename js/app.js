@@ -34,6 +34,16 @@
     var u = 'url(\'' + esc(f.emblem) + '\')';
     return '<span class="emblem ' + (cls || '') + '" style="-webkit-mask-image:' + u + ';mask-image:' + u + '" aria-hidden="true"></span>';
   }
+  // Faction art: 800w and 1600w JPEGs with srcset. Art is decoration, so most
+  // callers pass alt "" through decorative=true.
+  function artImg(a, cls, sizes, eager, pos, decorative) {
+    if (!a) return '';
+    var p = pos || a.pos;
+    return '<img class="' + (cls || '') + '" src="' + esc(a.sm) + '" srcset="' + esc(a.sm) + ' 800w, ' + esc(a.lg) + ' 1600w" sizes="' + (sizes || '100vw') + '"' +
+      ' alt="' + (decorative ? '' : esc(a.alt || '')) + '"' + (p ? ' style="object-position:' + esc(p) + '"' : '') +
+      (eager ? '' : ' loading="lazy"') + ' decoding="async">';
+  }
+  function tone(fid) { return fid ? ' tone-' + esc(fid) : ''; }
   var SETS = index(D.sets);
   var MODES = index(D.modes);
   var FACTIONS = index(D.factions);
@@ -350,7 +360,8 @@
         D.factions.filter(function (f) { return f.bloc === b; }).map(function (f) {
           var ok = factionHasUnits(f.id, state.mode);
           var on = f.id === state.faction;
-          return '<button type="button" role="radio" class="faction-card has-emblem" aria-checked="' + on + '" data-action="set-faction" data-id="' + esc(f.id) + '"' + (ok ? '' : ' disabled') + '>' +
+          return '<button type="button" role="radio" class="faction-card has-emblem' + (f.art ? ' has-art' : '') + tone(f.id) + '" aria-checked="' + on + '" data-action="set-faction" data-id="' + esc(f.id) + '"' + (ok ? '' : ' disabled') + '>' +
+            (f.art ? '<span class="faction-card-art" aria-hidden="true">' + artImg(f.art, '', '(max-width: 640px) 50vw, 300px', true, null, true) + '</span>' : '') +
             emblem(f.id, 'emblem-lg') +
             '<span class="faction-text"><span class="faction-name">' + esc(f.name) + '</span>' +
             '<span class="faction-sub">' + esc(f.subtitle || '') + '</span>' +
@@ -416,7 +427,7 @@
     box.innerHTML = (groups.length ? groups.map(function (g) {
       var f = FACTIONS[g.fid];
       var heading = f.name + (g.fid !== state.faction ? ' (ally)' : '');
-      return '<div class="unit-group"><h3>' + emblem(g.fid, 'emblem-xs') + esc(heading) + '</h3><div class="unit-rows">' +
+      return '<div class="unit-group' + tone(g.fid) + '"><h3>' + emblem(g.fid, 'emblem-xs') + esc(heading) + '</h3><div class="unit-rows">' +
         g.list.map(function (u) { return unitRow(u, dep, budget); }).join('') + '</div></div>';
     }).join('') : '<div class="empty">No units from this expansion for this faction.</div>');
   }
@@ -676,6 +687,8 @@
   }
 
   function render() {
+    if (state.faction) document.documentElement.setAttribute('data-faction', state.faction);
+    else document.documentElement.removeAttribute('data-faction');
     renderMode();
     renderFaction();
     renderTeam();
@@ -765,7 +778,22 @@
       (R && R.restriction ? '<aside class="restriction"><h3>' + esc(R.restriction.title) + '</h3><p>' + esc(R.restriction.text) + '</p></aside>' : '');
     }
 
-    box.innerHTML = '<div class="intro-stack">' + IN.sections.map(function (sec) {
+    // Split hero: one panel per bloc, using the art of the bloc's lead faction.
+    var hero = '';
+    var heroBlocs = ((R && R.blocs) || []).map(function (b) {
+      var lead = b.factions.filter(function (fid) { return FACTIONS[fid] && FACTIONS[fid].art; })[0];
+      return lead ? { bloc: b, f: FACTIONS[lead] } : null;
+    }).filter(Boolean);
+    if (heroBlocs.length === 2) {
+      hero = '<figure class="hero-split">' + heroBlocs.map(function (h, i) {
+        return (i ? '<span class="hero-vs" aria-hidden="true">VS</span>' : '') +
+          '<button type="button" class="hero-panel' + tone(h.f.id) + '" data-action="jump-faction" data-id="' + esc(h.f.id) + '" aria-label="' + esc(h.bloc.name) + ': see the factions">' +
+          artImg(h.f.art, 'hero-img', '(max-width: 640px) 100vw, 620px', true, null, true) +
+          '<span class="hero-label"><span class="hero-emblems">' + h.bloc.factions.map(function (fid) { return emblem(fid, 'emblem-sm'); }).join('') + '</span>' +
+          '<span><b>' + esc(h.bloc.name.replace(/ bloc$/, '')) + '</b><small>' + h.bloc.factions.map(function (fid) { return esc(FACTIONS[fid] ? FACTIONS[fid].name : fid); }).join(' · ') + '</small></span></span></button>';
+      }).join('') + '<figcaption>' + esc(D.artCredit || '') + '</figcaption></figure>';
+    }
+    box.innerHTML = hero + '<div class="intro-stack">' + IN.sections.map(function (sec) {
       return '<section class="ref-card intro-card" id="intro-' + esc(sec.id) + '">' +
         '<header><h2>' + esc(sec.title) + '</h2>' + (sec.kicker ? '<span class="ref-kicker">' + esc(sec.kicker) + '</span>' : '') + '</header>' +
         (sec.paras || []).map(function (t) { return '<p class="intro-p">' + esc(t) + '</p>'; }).join('') +
@@ -827,7 +855,7 @@
           depRows(st, d).map(function (r) { return '<li><span class="q">' + r.q + '\u00d7</span><span class="n">' + esc(r.u.name) + '</span><span class="p mono">' + r.cost + ' ' + PL + '</span></li>'; }).join('') +
           '</ul>';
       }).join('');
-      return '<article class="starter" id="s-' + esc(x.id) + '">' +
+      return '<article class="starter' + tone(x.faction) + '" id="s-' + esc(x.id) + '">' +
         '<header>' + emblem(x.faction, 'emblem-lg') + (a ? emblem(x.ally, 'emblem-lg') : '') +
         '<div><span class="bloc-name">' + esc(f.name) + (a ? ' + ' + esc(a.name) : '') + '</span>' +
         '<h2>' + esc(x.name) + '</h2></div></header>' +
@@ -884,7 +912,7 @@
       var fg = (UG.factions || {})[f.id] || {};
       var allies = (f.allies || []).map(function (id) { return FACTIONS[id] ? FACTIONS[id].name : id; });
       var blocked = (D.incompatible || []).filter(function (p) { return p.indexOf(f.id) !== -1; }).map(function (p) { var o = p[0] === f.id ? p[1] : p[0]; return FACTIONS[o] ? FACTIONS[o].name : o; });
-      head = '<section class="guide-faction"><header class="guide-head">' + emblem(f.id, 'emblem-lg') + '<div><span class="bloc-name">' + esc(f.bloc || '') + '</span><h2>' + esc(f.name) + '</h2>' +
+      head = '<section class="guide-faction' + tone(f.id) + '"><header class="guide-head">' + emblem(f.id, 'emblem-lg') + '<div><span class="bloc-name">' + esc(f.bloc || '') + '</span><h2>' + esc(f.name) + '</h2>' +
         '<span class="guide-sub">' + esc(f.subtitle || '') + '</span></div></header>' +
         (fg.style ? '<p class="guide-style">' + esc(fg.style) + '</p>' : '') +
         '<div class="starter-tags">' + (allies.length ? '<span class="turn-chip on">Can team with ' + allies.map(esc).join(' or ') + '</span>' : '') +
@@ -896,7 +924,7 @@
       var g = UG.units[u.id] || {};
       var fires = (u.fires || []).filter(function (x) { return CARDS[x.card]; }).map(function (x) { return x.count + '× ' + CARDS[x.card].name; });
       var label = (searching ? FACTIONS[u.faction].name + ' · ' : '') + SETS[u.set].name;
-      return '<article class="starter guide-unit" id="u-' + esc(u.id) + '">' +
+      return '<article class="starter guide-unit' + tone(u.faction) + '" id="u-' + esc(u.id) + '">' +
         '<header><div><span class="bloc-name">' + esc(label) + '</span><h2>' + highlight(u.name, q) + '</h2></div>' +
         (g.role ? '<span class="turn-chip on guide-role">' + esc(g.role) + '</span>' : '') + '</header>' +
         '<div class="starter-tags"><span class="turn-chip"><b class="mono">' + u.cost + '</b> ' + PL + '</span>' +
@@ -985,7 +1013,7 @@
           '<div class="bloc-col"><h2>' + esc(b.name) + '</h2><div class="bloc-row">' +
           b.factions.map(function (fid) {
             var f = FACTIONS[fid];
-            return f ? '<a class="bloc-faction" href="#f-' + esc(fid) + '" data-action="jump-faction" data-id="' + esc(fid) + '">' + emblem(fid, 'emblem-md') + '<span>' + esc(f.name) + '</span></a>' : '';
+            return f ? '<a class="bloc-faction' + tone(fid) + '" href="#f-' + esc(fid) + '" data-action="jump-faction" data-id="' + esc(fid) + '">' + emblem(fid, 'emblem-md') + '<span>' + esc(f.name) + '</span></a>' : '';
           }).join('') + '</div><p>' + esc(b.note || '') + '</p></div>';
       }).join('') + '</section>';
     }
@@ -994,7 +1022,10 @@
     html += D.factions.map(function (f) {
       var units = D.units.filter(function (u) { return u.faction === f.id; });
       var allies = (f.allies || []).filter(function (a) { return FACTIONS[a] && !incompatible(f.id, a); });
-      return '<article class="faction-ref" id="f-' + esc(f.id) + '">' +
+      var ban = f.banner || f.art;
+      return '<article class="faction-ref' + tone(f.id) + (ban ? ' has-banner' : '') + '" id="f-' + esc(f.id) + '">' +
+        (ban ? '<figure class="faction-banner">' + artImg(ban, '', '(max-width: 1240px) 100vw, 1200px', false, f.banner ? f.banner.pos : f.bannerPos) +
+          '<figcaption>Art: Echelon Software' + (f.art && f.art.source && !f.banner ? ', ' + esc(f.art.source) : '') + '</figcaption></figure>' : '') +
         '<header>' + emblem(f.id, 'emblem-xl') + '<div><span class="bloc-name">' + esc(f.bloc || '') + '</span>' +
         '<h2>' + esc(f.name) + ' <span class="faction-sub">' + esc(f.subtitle || '') + '</span></h2>' +
         (f.tagline ? '<p class="tagline">' + esc(f.tagline) + '</p>' : '') + '</div></header>' +
@@ -1010,7 +1041,8 @@
           (u.fires || []).forEach(function (fr) { if (CARDS[fr.card]) lim.push('+' + fr.count + ' ' + CARDS[fr.card].name); });
           return '<tr><td>' + esc(u.name) + (lim.length ? '<span class="u-lim">' + esc(lim.join(' · ')) + '</span>' : '') + '</td><td class="mono">' + (u.cost == null ? 'TBC' : u.cost) + '</td><td class="mono">' + (u.move ? u.move + '"' : '') + '</td><td>' + setBadge(u.set) + '</td><td class="lim-col">' + esc(lim.join(' · ')) + '</td></tr>';
         }).join('') + '</tbody></table></div>' +
-        '<button type="button" class="btn primary" data-action="build-with" data-id="' + esc(f.id) + '">Build a ' + esc(f.name) + ' force</button>' +
+        (f.photo ? '<figure class="model-photo">' + artImg(f.photo, '', '(max-width: 760px) 100vw, 600px') + '<figcaption>' + esc(f.photo.caption || f.name + ' miniatures') + '. Photo: Echelon Software.</figcaption></figure>' : '') +
+        '<button type="button" class="btn primary" data-action="build-with" data-id="' + esc(f.id) + '">Build ' + (/^[aeiou]/i.test(f.name) && !/^00/.test(f.name) ? 'an ' : 'a ') + esc(f.name) + ' force</button>' +
         '</article>';
     }).join('');
     box.innerHTML = html;
@@ -1238,6 +1270,7 @@
     'set-view': function (id) { setView(id); },
     'jump-faction': function (id, el, e) {
       if (e) e.preventDefault();
+      if (ui.view !== 'factions') setView('factions');
       var t = document.getElementById('f-' + id);
       if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
     },
