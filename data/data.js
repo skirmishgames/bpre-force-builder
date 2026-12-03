@@ -146,8 +146,8 @@ window.BPRE_DATA = {
     {
       id: "spear", name: "SPEAR Brigade", subtitle: "Qasran special mission unit", bloc: "Hongbin bloc", allies: ["hongbin"],
       emblem: "assets/factions/spear.png",
-      art: { sm: "assets/art/spear-800.jpg", lg: "assets/art/spear-1600.jpg", alt: "SPEAR Brigade operator in a gas mask and night-vision goggles, painted art", pos: "60% 40%", source: "Spearhead, SPEAR Brigade" },
-      bannerPos: "60% 40%",
+      art: { sm: "assets/art/spear-card-800.jpg", alt: "SPEAR Brigade Marksman in a gas mask and night-vision goggles, painted art", pos: "50% 15%", source: "Spearhead, SPEAR Marksman" },
+      banner: { sm: "assets/art/spear-800.jpg", lg: "assets/art/spear-1600.jpg", alt: "SPEAR Brigade operator in a gas mask and night-vision goggles against a blue and orange sky, painted art", pos: "60% 40%" },
       tagline: "Qasran marauders with electronic warfare",
       lore: "Recruited only from commandos and special forces and built as infiltration marauders. Backpack cognitive jammers classify enemy emitters on the fly and can hijack a remote pilot's signal outright, blinding opposing drones. SPEAR isolates an area, works it over with kinetic UAS swarms, then walks a kill team onto the objective.",
       note: "SPEAR and the Aayari Network never share a battlespace. If one earns reinforcements, the other can only come on once the first is wiped out."

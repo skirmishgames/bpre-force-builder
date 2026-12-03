@@ -75,9 +75,9 @@ for (const f of D.factions || []) {
   for (const k of ['art', 'banner', 'photo']) {
     const a = f[k];
     if (!a) continue;
+    if (!a.sm) err(`faction "${f.id}": ${k}.sm is missing`);
     for (const s of ['sm', 'lg']) {
-      if (!a[s]) err(`faction "${f.id}": ${k}.${s} is missing`);
-      else if (!existsSync(join(root, a[s]))) err(`faction "${f.id}": ${k} file "${a[s]}" not found`);
+      if (a[s] && !existsSync(join(root, a[s]))) err(`faction "${f.id}": ${k} file "${a[s]}" not found`);
     }
     if (!a.alt) warn(`faction "${f.id}": ${k} has no alt text`);
   }

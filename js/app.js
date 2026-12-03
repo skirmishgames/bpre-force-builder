@@ -39,7 +39,7 @@
   function artImg(a, cls, sizes, eager, pos, decorative) {
     if (!a) return '';
     var p = pos || a.pos;
-    return '<img class="' + (cls || '') + '" src="' + esc(a.sm) + '" srcset="' + esc(a.sm) + ' 800w, ' + esc(a.lg) + ' 1600w" sizes="' + (sizes || '100vw') + '"' +
+    return '<img class="' + (cls || '') + '" src="' + esc(a.sm) + '"' + (a.lg ? ' srcset="' + esc(a.sm) + ' 800w, ' + esc(a.lg) + ' 1600w"' : '') + ' sizes="' + (sizes || '100vw') + '"' +
       ' alt="' + (decorative ? '' : esc(a.alt || '')) + '"' + (p ? ' style="object-position:' + esc(p) + '"' : '') +
       (eager ? '' : ' loading="lazy"') + ' decoding="async">';
   }
