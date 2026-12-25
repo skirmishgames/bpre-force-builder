@@ -708,6 +708,8 @@
       $('#nav-' + id).setAttribute('aria-selected', String(id === v));
     });
     document.body.setAttribute('data-view', v);
+    var tab = $('#nav-' + v), strip = tab.parentNode;
+    strip.scrollLeft = tab.offsetLeft - strip.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
     if (v === 'intro') { renderIntro(); storage.set(LS_INTRO, true); }
     if (v === 'starters') renderStarters();
     if (v === 'units') renderUnitGuide();
@@ -1479,19 +1481,31 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-standalone]'), function (el) { el.hidden = true; });
   }
 
-  // Load a roster from a share link (#BPRE2.xxxx).
-  if (location.hash.indexOf('BPRE2.') !== -1) {
+  // Load a roster from a share link (#BPRE2.xxxx), on first load or when a
+  // link is put into the address bar of an open tab.
+  function loadShared() {
+    if (location.hash.indexOf('BPRE2.') === -1) return false;
+    var loaded = false;
     try {
       var fromLink = decodeRoster(decodeURIComponent(location.hash.slice(1)));
       fromLink.id = uid();
-      var prev = clone(state);
-      state = fromLink;
-      setTimeout(function () { toast('Loaded a shared force.', prev); }, 0);
-    } catch (e) { /* ignore a bad link */ }
+      ui.dep = 'main';
+      replaceState(fromLink, 'Loaded a shared force.');
+      loaded = true;
+    } catch (e) { toast('That share link could not be read.'); }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    return loaded;
   }
+  loadShared();
 
   applyTheme(currentTheme());
+  // On phones the top bar scrolls away but the section tabs stay (see style.css).
+  function measureHead() {
+    document.documentElement.style.setProperty('--head-h', $('.topbar-inner').offsetHeight + 'px');
+  }
+  measureHead();
+  window.addEventListener('resize', measureHead);
+  if (window.ResizeObserver) new ResizeObserver(measureHead).observe($('.topbar-inner'));
   $('#ref-search').addEventListener('input', renderReference);
   $('#rules-search').addEventListener('input', renderRulesIndex);
   $('#units-search').addEventListener('input', renderUnitGuide);
@@ -1499,6 +1513,10 @@
   if (VIEWS.indexOf(startView) === -1) startView = (IN && !storage.get(LS_INTRO, false) && !modelCount(state)) ? 'intro' : 'build';
   setView(startView, true);
   window.addEventListener('hashchange', function () {
+    if (location.hash.indexOf('BPRE2.') !== -1) {
+      if (loadShared()) setView('build');
+      return;
+    }
     var h = (location.hash || '').replace('#', '');
     if (VIEWS.indexOf(h) !== -1 && h !== ui.view) setView(h);
   });

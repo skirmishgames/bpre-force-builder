@@ -494,7 +494,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .slot-btns { display: flex; gap: 6px; }
 .pick-btn.swap { border-style: dashed; }
 @media (max-width: 640px) {
-  .topbar { position: static; }
+  .topbar { top: calc(env(safe-area-inset-top, 0px) - var(--head-h, 0px)); }
+  .topbar:has(.saved-panel:not([hidden])) { position: static; }
   body::before { display: none; }
   .layout { padding-block: 14px 24px; gap: 18px; }
   .builder { gap: 24px; }
@@ -519,7 +520,7 @@ button, input, textarea { font: inherit; color: inherit; }
   .game-card { padding: 10px; min-height: 0; }
   .game-card .card-name { font-size: 16px; }
   .game-card .card-foot { flex-wrap: wrap; }
-  .summary { scroll-margin-top: 8px; }
+  .summary, .step { scroll-margin-top: 56px; }
   .sheet-actions .btn { flex: 1 1 calc(50% - 6px); }
   .footer { padding-block-end: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
@@ -886,7 +887,7 @@ a.btn { text-decoration: none; color: inherit; }
 
 /* Sticky top bar is about 110px tall on desktop, so jump targets clear it. */
 .faction-ref, .starter { scroll-margin-top: 124px; }
-@media (max-width: 640px) { .faction-ref, .starter { scroll-margin-top: 12px; } }
+@media (max-width: 640px) { .faction-ref, .starter { scroll-margin-top: 56px; } }
 
 /* Factions page */
 .bloc-col { border-top: 3px solid var(--line); }
@@ -957,11 +958,11 @@ a.btn { text-decoration: none; color: inherit; }
   <nav class="view-nav" aria-label="Sections">
     <div class="view-nav-inner" role="tablist">
       <button type="button" role="tab" class="view-tab" id="nav-build" data-action="set-view" data-id="build" aria-controls="view-build">Build</button>
+      <button type="button" role="tab" class="view-tab" id="nav-reference" data-action="set-view" data-id="reference" aria-controls="view-reference">Quick reference</button>
+      <button type="button" role="tab" class="view-tab" id="nav-rules" data-action="set-view" data-id="rules" aria-controls="view-rules">Rules index</button>
       <button type="button" role="tab" class="view-tab" id="nav-intro" data-action="set-view" data-id="intro" aria-controls="view-intro">Introduction</button>
       <button type="button" role="tab" class="view-tab" id="nav-starters" data-action="set-view" data-id="starters" aria-controls="view-starters">Starter forces</button>
       <button type="button" role="tab" class="view-tab" id="nav-units" data-action="set-view" data-id="units" aria-controls="view-units">Unit guide</button>
-      <button type="button" role="tab" class="view-tab" id="nav-reference" data-action="set-view" data-id="reference" aria-controls="view-reference">Quick reference</button>
-      <button type="button" role="tab" class="view-tab" id="nav-rules" data-action="set-view" data-id="rules" aria-controls="view-rules">Rules index</button>
       <button type="button" role="tab" class="view-tab" id="nav-factions" data-action="set-view" data-id="factions" aria-controls="view-factions">Factions</button>
       <button type="button" role="tab" class="view-tab" id="nav-about" data-action="set-view" data-id="about" aria-controls="view-about">About</button>
     </div>
@@ -1155,9 +1156,9 @@ a.btn { text-decoration: none; color: inherit; }
     </section>
     <section class="ref-card intro-card" id="about-game">
       <header><h2>Get the game</h2><span class="ref-kicker">Buy it from the source</span></header>
-      <p class="intro-p">Black Powder Red Earth is made by Echelon Software. Rulebooks and models are listed on the official 28mm page. You can also find the game through its Patreon page.</p>
+      <p class="intro-p">Black Powder Red Earth is made by Echelon Software. Rulebooks and models are listed on the official site. You can also find the game through its Patreon page.</p>
       <div class="about-links">
-        <a class="about-link" href="https://www.blackpowderredearth.com/28mm.php" target="_blank" rel="noopener"><b>Official site</b><span>blackpowderredearth.com/28mm.php</span></a>
+        <a class="about-link" href="https://www.blackpowderredearth.com/28mm.php" target="_blank" rel="noopener"><b>Official site</b><span>blackpowderredearth.com</span></a>
         <a class="about-link" href="https://www.patreon.com/c/blackpowderredearth/posts" target="_blank" rel="noopener"><b>Patreon</b><span>patreon.com/blackpowderredearth</span></a>
       </div>
       <p class="intro-p">The game can also be bought on Amazon.</p>
@@ -1202,7 +1203,7 @@ a.btn { text-decoration: none; color: inherit; }
  * rules text from the books or cards into this file.
  */
 window.BPRE_DATA = {
-  version: "2026-11-03",
+  version: "2026-12-24",
   pointsLabel: "CP",
   // Set this to your GitHub repo URL so the app can link to issues.
   repoUrl: "https://github.com/justadude-g/bpre-force-builder",
@@ -1243,7 +1244,7 @@ window.BPRE_DATA = {
     {
       id: "phaseline",
       name: "Phase Line",
-      blurb: "Multi-storey close combat. Reinforcements arrive as each phase line falls. Turn limit 14.",
+      blurb: "Multi-story close combat. Reinforcements arrive as each phase line falls. Turn limit 14.",
       presets: [
         { points: 200, label: "Initial deployment" }
       ],
@@ -1422,7 +1423,7 @@ window.BPRE_DATA = {
 
     // Phase Line Fires
     { id: "plf-sensor-fuzed", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "Sensor Fuzed Munition", factions: ["cts"], notes: "Two 3\" target points.", text: "Pick two target points. Roll 2D10 for one exterior unit whose base is at least partly within 3\" of them; on 5 or more it dies outright with no save. Then two 2\" explosions land, each scattering up to 3\" from its target point using the Radial Template. Gone for the rest of the Night Raid." },
-    { id: "plf-hesh", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "HESH Rounds", factions: ["aayari"], notes: "Hits one structure.", text: "Pick one structure. Every unit inside it or within 2\" of it is killed or rolls a save. Survivors on upper storeys drop to the first storey, repositioned by their owner only if they would end up inside a wall. Mark the structure with a face-down Tactical Exploitation token: for the rest of the tasking its inside walls are waist-high cover, its stairwells are impassable full-height walls, and all its doors are destroyed. Gone for the rest of the Night Raid." },
+    { id: "plf-hesh", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "HESH Rounds", factions: ["aayari"], notes: "Hits one structure.", text: "Pick one structure. Every unit inside it or within 2\" of it is killed or rolls a save. Survivors on upper stories drop to the first story, repositioned by their owner only if they would end up inside a wall. Mark the structure with a face-down Tactical Exploitation token: for the rest of the tasking its inside walls are waist-high cover, its stairwells are impassable full-height walls, and all its doors are destroyed. Gone for the rest of the Night Raid." },
     { id: "plf-drone-swarm", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "Drone Swarm", notes: "Two 3\" explosions.", text: "Pick two target points and scatter each with the Radial Template, then resolve two 3\" explosions at each point. Gone for the rest of the Night Raid." },
     { id: "plf-chlorine", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "Chlorine Gas", notes: "Chemical exposure for every unit.", text: "Every unit on the battlespace rolls 2D10 for exposure. 2 to 8: the unit dies, no save. 9 to 17: it takes an exposure token (use a face-down ACT chit). 18 or more: no effect. Each exposure token gives -2\" movement and -2 to attack and save rolls, to a minimum of 0. A respirator adds +7 to the exposure roll. Gone for the rest of the Night Raid." },
     { id: "plf-gps-mortars", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "GPS-Guided Mortars", notes: "Seven frag tokens.", text: "Place seven Frag tokens on exterior points anywhere on the battlespace, then roll straight away to scatter each one and resolve a 2\" explosion for each. Gone for the rest of the Night Raid." },
@@ -1452,7 +1453,7 @@ window.BPRE_DATA = {
     { id: "int-return-to-sender", type: "intervention", set: "phaseline", name: "Return to Sender", notes: "Relocate a frag chit.", text: "Play when one of your units moves onto a Frag chit in the Maneuver Phase. Move the chit to any point in the unit's line of sight up to 3\" away. It then works as normal, exploding with dispersion at the start of the Finishing Phase. Then discard." },
     { id: "int-hell-for-heroes", type: "intervention", set: "phaseline", name: "Hell Is for Heroes", notes: "Charge a frag chit.", text: "Play when one of your units moves onto a Frag chit in the Maneuver Phase. The unit can no longer attack this activation, but can maneuver up to 4\" whatever it has already moved, and must explode with a 2\" radius when the activation ends, even if an Immediate Action kills it first. Then discard." },
     { id: "int-target-of-opportunity", type: "intervention", set: "phaseline", name: "Target of Opportunity", notes: "Attack twice this activation.", text: "Play when one of your units activates in the Maneuver Phase. It can attack twice this activation, but cannot attack again for the rest of the turn, including Finishing attacks and attacks from Intervention cards. Discard at the end of the activation." },
-    { id: "int-defilade", type: "intervention", set: "phaseline", name: "Defilade", notes: "Penalise a Direct Fire attack.", text: "Play when an enemy declares an obstructed line-of-sight attack on one of your units in the Direct Fire Phase. The attacker loses the Direct Fire +1 and takes -2 instead. Discard once the attack is resolved." },
+    { id: "int-defilade", type: "intervention", set: "phaseline", name: "Defilade", notes: "Penalize a Direct Fire attack.", text: "Play when an enemy declares an obstructed line-of-sight attack on one of your units in the Direct Fire Phase. The attacker loses the Direct Fire +1 and takes -2 instead. Discard once the attack is resolved." },
     { id: "int-3-second-rule", type: "intervention", set: "phaseline", name: "3 Second Rule", notes: "Unstagger an adjacent friendly.", text: "Play when a friendly unit is active in the Maneuver Phase, has not attacked yet, and is touching a staggered friendly unit. The staggered unit stands back up, both units take ACT chits, and the active unit's activation ends. Then discard." },
 
     // Core Set Special Intervention (earned, not chosen at muster).
@@ -1508,10 +1509,10 @@ window.BPRE_REFERENCE = {
       kicker: "Static, accurate shooting",
       lead: "The activated unit cannot move or rotate. It picks a target in line of sight and shoots.",
       items: [
-        { term: "+1 to every die", text: "Any attack made during this phase gets +1 per die, including attacks granted by Intervention cards." },
+        { term: "+1 to every roll", text: "Any attack made during this phase gets +1 to the roll, including attacks granted by Intervention cards." },
         { term: "Grenades", text: "Throw up to 10\" at a point in line of sight. The grenade sits as a Frag chit and detonates in the Finishing Phase." },
         { term: "Other actions", text: "Setting explosives and most mission-specific actions happen here, even for units with no line of sight. Takes the entire turn and gains an ACT chit." },
-        { term: "QRF", text: "From turn 3 on, the defender rolls off for Quick Reaction Force activation at the start of the phase. No QRF on the last turn. Use only 1 die on the third and second-from-last turns (turns 5 and 6 in a Night Raid)." }
+        { term: "QRF", text: "From turn 3 on, the defender rolls off for Quick Reaction Force activation at the start of the phase. No QRF on the last turn. The assaulting player rolls only 1D10 on the third-from-last and second-from-last turns (turns 5 and 6 in a Night Raid). Phase Line has no QRF." }
       ]
     },
     {
@@ -1519,12 +1520,12 @@ window.BPRE_REFERENCE = {
       number: 2,
       title: "Maneuver Phase",
       kicker: "Movement, and the risk that comes with it",
-      lead: "The activated unit moves up to its movement range from the edge of its base, rotating freely, and may attack at any point during the move.",
+      lead: "The activated unit moves up to its movement range from the center of its base, rotating freely, and may attack at any point during the move.",
       items: [
         { term: "Immediate Actions", text: "Enter or start in the line of sight of an opponent with no ACT chit and that unit may shoot you first, at -3 to the total roll. It then takes an ACT chit. Any number of units may respond; none are obliged to." },
         { term: "Crossing cover", text: "Once per activation a unit may cross one waist-high feature up to 2\" long. Roll 2D10: 10+ keeps moving, 9 or less staggers it on the far side and ends the activation. No attacking mid-crossing." },
-        { term: "Doors", text: "Opening or closing a door costs 3\" of movement." },
-        { term: "Glint", text: "Advisors, Hongbin Enablers, Assault Techs and Systems Operators may call down a Fires card from their hand once per turn on an exterior point in line of sight, without interrupting their move or shot. Units bring their own Fires cards, and any Fires card in hand can be used." }
+        { term: "Doors", text: "Opening or closing a door costs 3\" of movement. An active unit with its base adjacent to a door can also open or close it in this phase." },
+        { term: "Glint", text: "Advisors, Hongbin Enablers, Assault Techs and Nitto Systems Operators may call down a Fires card from their hand once per turn on an exterior point in line of sight, without interrupting their move or shot. SPEAR Systems Operators use Swarm Controller instead. Units bring their own Fires cards, and any Fires card in hand can be used." }
       ]
     },
     {
@@ -1532,11 +1533,11 @@ window.BPRE_REFERENCE = {
       number: 3,
       title: "Finishing Phase",
       kicker: "Grenades detonate and the knife-fighting starts",
-      lead: "Resolve in order. Every unit should hold an ACT chit by the end of the Maneuver Phase. A unit that acts in this phase removes its chit to track it, and a unit with no chit is done.",
+      lead: "Resolve in order. After the Frag chits, give every unit exactly one ACT chit, whatever it had before. A unit that makes a Finishing attack removes its chit, and a unit with no chit is done.",
       items: [
         { term: "1. Frag chits", text: "Center the template on each chit, roll 1D10 to bounce it along the 2\" increment, then detonate with a 2\" area of effect. A wall between chit and landing point keeps the blast on the chit's side. Destroy doors in the radius." },
-        { term: "2. Base to base", text: "A unit touching an opponent's base inside its own line of sight must attack that opponent. Fighting continues until no bases are touching." },
-        { term: "3. Finishing attacks", text: "Alternate from the assaulting player. Activate a unit with an opponent in line of sight within 3\" and attack. The unit loses its chit." }
+        { term: "2. Finishing attacks", text: "Alternate from the assaulting player. Activate a unit with an opponent in line of sight within 3\" and attack. The unit loses its chit." },
+        { term: "Base to base", text: "A unit activated while touching an opponent's base inside its own line of sight must attack that opponent, and keeps its chit. Fighting continues until no bases are touching." }
       ]
     },
     {
@@ -1566,7 +1567,7 @@ window.BPRE_REFERENCE = {
       kicker: "Base to base center",
       items: [
         { term: "Direct", text: "An uninterrupted line from any part of the attacker's base to the center of the target's base." },
-        { term: "Obstructed", text: "A direct line that passes through waist-high cover, windows included." },
+        { term: "Obstructed", text: "A line from any part of the attacker's base to any part of the target's base that crosses waist-high cover, windows included." },
         { term: "Friendly units", text: "Never block line of sight. Opponent units do." },
         { term: "Own cover", text: "Waist-high cover touching the attacker's base is ignored when it initiates an attack." },
         { term: "Doors", text: "Closed doors block line of sight; open ones do not. An inactive unit standing in an open doorway blocks both movement and sight." }
@@ -1587,16 +1588,17 @@ window.BPRE_REFERENCE = {
       title: "Phase Line and Spearhead rules",
       kicker: "Expansion additions",
       items: [
-        { term: "CQB results", text: "Roll 5D10 and read the dice individually. Five hits is a headshot that overrides any save; three or four is a normal hit; two staggers with no save; one or none does nothing. The whole roll is one attack, so the attacker shares modifiers across the dice after rolling. Shooting up costs +1 per level of elevation: add 1 to the number needed or take 1 off the roll." },
+        { term: "CQB results", text: "Roll 5D10 and read the dice individually. Five hits is a headshot that overrides any save; three or four is a normal hit; two staggers with no save; one or none does nothing. The whole roll is one attack, so the attacker shares modifiers across the dice after rolling." },
+        { term: "Elevation", text: "Attacking a unit higher up costs -1 to the attack roll for each level of difference." },
         { term: "Stairwells", text: "A unit in a stairwell is visible from both levels and blocks movement for both sides. Enter and leave only where a step meets a floor. A unit inside takes -1 on save rolls." },
         { term: "Belt fed double activation", text: "CTS Automatic Riflemen and HVY, and Hongbin and Aayari PKM gunners, may take two ACT tokens a turn. Both must come from Direct Fire or Immediate Actions, a unit that activated in the Maneuver Phase cannot take the second, and only one Immediate Action per opponent activation." },
-        { term: "Grenadiers", text: "Firing a grenade replaces the unit's attack and bursts 2\" across, 180 degrees off a wall or 360 degrees from a point. CTS Assault Grenadiers fire in Direct Fire or Maneuver; Hongbin Merc Grenadiers only in Direct Fire." },
-        { term: "Respirators", text: "Standard for SPEAR, +5 CP each for CTS and Hongbin, unavailable to Nitto and the Aayari Network. When equipped, a chlorine save of 2-10 takes an exposure token and 11+ is unaffected. A respirator gives +7 to the chlorine save roll." }
+        { term: "Grenadiers", text: "Firing a grenade replaces the unit's attack and bursts in a 2\" radius, 180 degrees off a wall or 360 degrees from a point. CTS Assault Grenadiers fire in Direct Fire or Maneuver; Hongbin Merc Grenadiers only in Direct Fire." },
+        { term: "Respirators", text: "Standard for SPEAR, +5 CP each for CTS and Hongbin, unavailable to Nitto and the Aayari Network. When equipped, a natural chlorine save roll of 2-10 takes an exposure token and 11+ is unaffected. A respirator gives +7 to the chlorine save roll." }
       ]
     }
   ],
 
-  war: "Qasra, a former British colony and long-standing NATO partner, was run as a military dictatorship until the 2012 elections handed power to a Salafist party. Hydrocarbon money kept it afloat. Its move on neighboring Sanhaja was sold as stabilization; the real prize was several trillion dollars of lithium and rare earth metals. Fighting now runs along the Qasra-Awbari border and through the Jadid Salient, where Cold Harbor contractors, Chinese corporate mercenaries and a jihadist network are all operating inside the same few square kilometers.",
+  war: "Qasra, a former British colony and long-standing major non-NATO ally, was run as a military dictatorship until the 2012 elections handed power to a Salafist party. Hydrocarbon money kept it afloat. Its move on neighboring Sanhaja was sold as stabilization; the real prize was several trillion dollars of lithium and rare earth metals. Fighting now runs along the Qasra-Awbari border and through the Jadid Salient, where Cold Harbor contractors, Chinese corporate mercenaries and a jihadist network are all operating inside the same few square kilometers.",
 
   blocs: [
     { name: "Cold Harbor bloc", factions: ["cts", "nitto"], note: "Nitto fields alone or alongside CTS kill teams." },
@@ -1976,7 +1978,7 @@ window.BPRE_STARTERS = [
   },
   {
     id: "hongbin-pl-line",
-    name: "Hongbin Phase Line Defence",
+    name: "Hongbin Phase Line Defense",
     faction: "hongbin", mode: "phaseline", points: 200,
     style: "Balanced",
     blurb: "An Enabler and a PKM Gunner behind a screen of cheap Mercs, with Merc Grenadiers to clear rooms. Each wave adds more Mercs and another heavy hitter.",
@@ -2123,7 +2125,7 @@ window.BPRE_UNIT_GUIDE = {
       style: "A small team of specialists built around Fires and suppression. Most of the damage comes from calling something heavy onto a point or pinning a room with a machine gun, so the force wins by who sees what. Teams with Nitto as an ally."
     },
     nitto: {
-      style: "Fast, light and expendable. Every Nitto unit moves 8\" and each one tends to help the others, so they work best as a group that moves together. They are CTS's allies. A Nitto model that would be killed is Mortally Wounded instead and dies at the end of the Finishing Phase."
+      style: "Fast, light and expendable. Every Nitto unit moves 8\" and each one tends to help the others, so they work best as a group that moves together. They are CTS's allies. A Nitto model that fails a save roll is Mortally Wounded instead of killed and dies at the end of the Finishing Phase."
     },
     hongbin: {
       style: "Mercenary guns backed by drone strikes. The Enabler brings the Fires, the Mercs and the PKM Gunner supply the shooting. Hongbin can team with Aayari or with SPEAR, and each partner changes what the force does."
@@ -2152,7 +2154,7 @@ window.BPRE_UNIT_GUIDE = {
     "cts-auto-rifleman": {
       role: "Suppression gun",
       who: "A light machine gunner with a bipod. It makes five attack rolls aimed at a point, in Direct Fire and in Immediate Actions, and the hits are spread over the units within 2\" of that point. It ignores the -3 penalty when the Immediate Action passes through waist-high cover it is next to.",
-      use: "Set it up covering a doorway, hallway or window and let it punish anything that steps through. It works well as the anchor of a defence because of the Immediate Action ability.",
+      use: "Set it up covering a doorway, hallway or window and let it punish anything that steps through. It works well as the anchor of a defense because of the Immediate Action ability.",
       watch: "Only one per 100 CP. Hits are spread across everyone near the target point, so check who is standing there before you fire."
     },
     "cts-recce": {
@@ -2163,14 +2165,14 @@ window.BPRE_UNIT_GUIDE = {
     },
     "cts-recce-raider": {
       role: "Room clearer",
-      who: "Phase Line version of the Recce. It makes close quarters attacks (CQB 5D10), opens doors, and does not take the -3 Immediate Action penalty inside 6\".",
+      who: "Phase Line version of the Recce. It makes close quarters attacks (CQB 5D10), opens doors, can activate after an Immediate Action (Initiative) and does not take the -3 Immediate Action penalty inside 6\".",
       use: "Use it for the fight inside the building. Held in a hall or stairwell, it can answer anything that comes inside 6\" without the usual penalty.",
       watch: "Its strength is short range. In the open at long range it has no edge."
     },
     "cts-assault-grenadier": {
       role: "Grenade support",
-      who: "Phase Line specialist who fires a grenade in place of an attack. It can do this in Direct Fire, or in the Maneuver Phase for 3\" of movement. The burst is 2\" and hits 180 degrees off a wall or 360 degrees from a point.",
-      use: "Bring it up behind a wall or door to lob grenades into a room without needing a straight line. Good for breaking up a group the Auto Rifleman has pinned.",
+      who: "Phase Line specialist who fires a grenade in place of an attack. It can do this in Direct Fire, or in the Maneuver Phase for 3\" of movement, when the grenade can scatter. The burst is 2\" and spreads 180 degrees off a wall or 360 degrees from a point.",
+      use: "Aim at any point it can see, including walls and waist-high cover, to catch models you cannot shoot cleanly. Good for breaking up a group the Auto Rifleman has pinned.",
       watch: "Only one per 100 CP. The 2\" burst can reach your own models if they are close to the target."
     },
     "cts-auto-rifleman-hvy": {
@@ -2181,16 +2183,16 @@ window.BPRE_UNIT_GUIDE = {
     },
     "cts-assault-tech": {
       role: "Fires caller (spotter-led)",
-      who: "Spearhead technician. You add a Scoria RS to your hand when it is first positioned. It can call Fires on an exterior point that any friendly model can see, and both models take ACT tokens. It also has a redirect roll when a Fires card lands within 3\". Swarm Controller and Cognitive Jammers are on the card.",
+      who: "Spearhead technician. You add a Scoria RS to your hand when it is first positioned. Glint calls Fires on an exterior point it can see. Swarm Controller lets it use any friendly model's line of sight instead, and both models take ACT tokens. Cognitive Jammers give it a roll to redirect a Fires card called within 3\".",
       use: "A safer Fires caller than the Advisor because it does not need its own line of sight. Keep it back and let a Recce or Assaulter spot for it.",
       watch: "Calling Fires puts ACT tokens on both the Tech and the spotter, so plan the turn around that. Only one per 100 CP."
     },
 
     "nitto-sysop": {
       role: "Drone operator",
-      who: "The Nitto Systems Operator. It adds two Quadrotors to your hand. Quadrotors are Fires cards, so it can use Glint with them when they are in your hand. Multiplier and Unflinching are on the card, and Swarm Controller rules reward holding two Fires cards.",
+      who: "The Nitto Systems Operator. It adds two Quadrotors to your hand and calls them down with Glint. Multiplier lets it drop two Fires cards on one target when a friendly Swarm Controller is in play, such as an allied CTS Assault Tech. It is Unflinching.",
       use: "Stay back and spend the Quadrotors on points you can see from cover. Its move of 8\" lets it reposition quickly to get a new angle.",
-      watch: "Only one per 100 CP. Read the Multiplier and Swarm Controller text on the card before building around it."
+      watch: "Only one per 100 CP. Nitto has no Swarm Controller of its own, so Multiplier needs the CTS ally."
     },
     "nitto-rifleman": {
       role: "Team player",
@@ -2200,9 +2202,9 @@ window.BPRE_UNIT_GUIDE = {
     },
     "nitto-pointman": {
       role: "Breacher",
-      who: "The Nitto door opener (move 8). It opens doors for free and can breach a door for 4\" with a 2\" blast.",
+      who: "The Nitto door opener (move 8). Once per turn it opens a door with no movement penalty. From outside, it can also breach a closed exterior door for 4\" of movement, with a 2\" blast on the inside.",
       use: "Lead the entry. It opens the door and the blast hits whatever is waiting behind it, then the Riflemen follow through.",
-      watch: "The blast has a 2\" radius, so keep friendly models clear of the door when you use it."
+      watch: "The breach blast reaches 2\" inside the door, so keep friendly models on that side clear."
     },
 
     "hb-enabler": {
@@ -2213,21 +2215,21 @@ window.BPRE_UNIT_GUIDE = {
     },
     "hb-merc": {
       role: "Line fighter",
-      who: "The basic Hongbin mercenary. It makes two attack rolls at a point, spread over units near the target, carries frags and can make close combat attacks from cover.",
-      use: "Use it to fill the force. It does well from a doorway or window, where it can shoot out and still fight if someone gets close.",
+      who: "The basic Hongbin mercenary. It makes two attack rolls at a point, spread over units near the target, and carries frags. Its bipod removes the -3 Immediate Action penalty through waist-high cover it is next to.",
+      use: "Use it to fill the force. It does well behind waist-high cover, where the bipod lets it shoot at movers without the usual penalty.",
       watch: "Two attacks is a modest output, so use it as part of a group, not on its own."
     },
     "hb-merc-grenadier": {
       role: "Cheap grenade support",
-      who: "Phase Line mercenary that can only use its grenade in Direct Fire, with frag. It costs the same as a basic Merc.",
+      who: "Phase Line mercenary with a rifle and a grenade launcher. In Direct Fire it can fire a grenade or place a Frag chit instead of attacking. It costs the same as a basic Merc.",
       use: "Support a Merc team from behind cover and put grenades on a room or doorway.",
-      watch: "Only one per 100 CP. It only throws grenades, so it adds no general attacks."
+      watch: "Only one per 100 CP. The grenade launcher works in Direct Fire only, and its shooting is weak."
     },
     "hb-pkm-gunner": {
       role: "Anchor gun",
-      who: "Spearhead machine gunner and the heaviest gun in the roster. It makes five attacks (seven when paired with a Crew Served unit) and takes two ACT tokens, which can only be used for Direct Fire or an Immediate Action. It sees through doors.",
+      who: "Spearhead machine gunner and the heaviest gun in the roster. It makes five attacks (seven when paired with a Crew Served unit) and can take a second ACT token, gained only from Direct Fire or an Immediate Action. It sees through doors.",
       use: "Set it in one strong position and cover a lane or a door. Its move is only 5\", so choose its spot at setup and then leave it.",
-      watch: "Slowest unit in the roster (move 5\") and the most expensive. Only one per 100 CP. If it moves, it is no longer doing its job."
+      watch: "The most expensive unit in the roster and slow (move 5\"). Only one per 100 CP. If it moves, it is no longer doing its job."
     },
 
     "aa-muhtasib": {
@@ -2250,15 +2252,15 @@ window.BPRE_UNIT_GUIDE = {
     },
     "aa-shurta-pkm": {
       role: "Cheap machine gun",
-      who: "Phase Line gunner. It makes three attacks within 3\", can see through doors and gives hit opponents -1 to saves.",
+      who: "Phase Line gunner. It makes three attacks aimed at a point, with hits spread over units within 3\" of it. It can see through doors and gives hit opponents -1 to saves.",
       use: "Pair it with the Assistant Gunner and put it behind a door or in a hall. It is a cheap way to get a machine gun on the table.",
-      watch: "Only one per 100 CP. Its attacks work within 3\", so it is a defensive weapon."
+      watch: "Only one per 100 CP. It moves 4\", gets no save roll and counts against your Shurta limit."
     },
     "aa-assistant-pkm": {
       role: "PKM helper",
-      who: "A 5 CP assistant for the Shurta PKM Gunner. When paired, the PKM Gunner makes five attacks instead of three and both models gain ACT chits.",
-      use: "Always take one with the Shurta PKM Gunner. It is a 5 CP upgrade.",
-      watch: "Without the gunner it does nothing, so keep the pair together."
+      who: "A 5 CP assistant gunner. A PKM gunner next to it makes more attacks: five instead of three for the Shurta PKM Gunner, seven instead of five for the Hongbin PKM Gunner.",
+      use: "Take one with any PKM gunner and keep them adjacent. It is a cheap way to add firepower.",
+      watch: "On its own it shoots badly and gets no save roll. It counts against your Shurta limit."
     },
 
     "spear-sysop": {
@@ -2271,12 +2273,12 @@ window.BPRE_UNIT_GUIDE = {
       role: "Precision shooter",
       who: "A SPEAR sniper. It gets two Direct Fire activations, a Finishing Phase attack at any range, and a smaller Immediate Action penalty.",
       use: "Put it on a lane with a long view and use the Finishing Phase attack to pick off a model at the end of the turn.",
-      watch: "Cannot be fielded with Aayari. It wants a position with a clear view, so do not use it in a cramped room."
+      watch: "Cannot be fielded with Aayari. Any ACT chits it picks up stop it activating in the Maneuver Phase. It wants a clear view, so do not use it in a cramped room."
     },
     "spear-assaulter": {
       role: "Fast breacher",
       who: "A quick SPEAR assault trooper (move 8). It breaches doors, carries frags and has a smaller Immediate Action penalty.",
-      use: "Use it to hit a building quickly. It breaches the door and throws a frag.",
+      use: "Use it to hit a building quickly: frag in Direct Fire, then breach the outside door in the Maneuver Phase.",
       watch: "Cannot be fielded with Aayari. Cheap and fast, but exposed once it is inside."
     }
   }
@@ -2337,7 +2339,7 @@ window.BPRE_RULES_INDEX = {
     { term: "CQB", aliases: ["close quarters battle", "5D10", "close-quarters"], note: "Five dice per attack, counting hits.", refs: [{ book: "phaseline", pages: "19, 30, 33" }] },
     { term: "Mortally wounded", aliases: ["mortal wound", "dying"], note: "A failed save leaves the unit alive until the end of the Finishing Phase.", refs: [{ book: "spearhead", pages: "70-72" }] },
     { term: "Crew served", aliases: ["crew-served", "PKM assistant", "assistant gunner"], note: "A PKM unit paired with an assistant fires more attacks.", refs: [{ book: "phaseline", pages: "19, 37" }, { book: "spearhead", pages: "77" }] },
-    { term: "Heavy machine guns", aliases: ["PKM", "fire for effect", "see through doors", "suppressive fire"], note: "Can shoot through closed doors and impose a save penalty.", refs: [{ book: "phaseline", pages: "19, 36" }, { book: "spearhead", pages: "31" }] },
+    { term: "Heavy machine guns", aliases: ["PKM", "fire for effect", "see through doors", "suppressive fire"], note: "Can shoot through closed doors and impose a save penalty.", refs: [{ book: "phaseline", pages: "19, 32, 36" }, { book: "spearhead", pages: "77" }] },
 
     // ---- Movement and line of sight ----
     { term: "Movement", aliases: ["move", "range of movement", "rotate"], note: "Move from the center of the base, rotating freely.", refs: [{ book: "core", pages: "37" }] },
@@ -2349,8 +2351,8 @@ window.BPRE_RULES_INDEX = {
     { term: "Waist-high cover", aliases: ["cover", "low cover", "barricade"], note: "Makes direct sight obstructed.", refs: [{ book: "core", pages: "31, 37" }] },
     { term: "Doors", aliases: ["door", "open door", "close door", "doorway", "breach", "destroy door"], note: "3\" to open or close. Closed doors block sight.", refs: [{ book: "core", pages: "31-32" }, { book: "phaseline", pages: "19" }] },
     { term: "Stairwell", aliases: ["stairs", "stairways", "floors"], note: "Visible from both levels and blocks movement.", refs: [{ book: "phaseline", pages: "18" }] },
-    { term: "Elevation", aliases: ["overwatch", "windows", "upper floor", "story", "storey", "shooting up"], note: "Windows limit sight and each level up costs a modifier.", refs: [{ book: "phaseline", pages: "18" }] },
-    { term: "Glint", aliases: ["call for fire", "call down fires"], note: "Call a Fires card in the Maneuver Phase without ending the move.", refs: [{ book: "core", pages: "37, 68" }, { book: "spearhead", pages: "43, 70" }] },
+    { term: "Elevation", aliases: ["overwatch", "windows", "upper floor", "story", "story", "shooting up"], note: "Windows limit sight and each level up costs a modifier.", refs: [{ book: "phaseline", pages: "18" }] },
+    { term: "Glint", aliases: ["call for fire", "call down fires"], note: "Call a Fires card in the Maneuver Phase without ending the move.", refs: [{ book: "core", pages: "37, 68, 74" }, { book: "spearhead", pages: "43, 70, 73" }] },
     { term: "Breaching a door", aliases: ["breacher", "pointman", "door explosion"], note: "Spend 4\" to destroy a door with a 2\" blast.", refs: [{ book: "spearhead", pages: "72, 76" }] },
     { term: "Doorkicker", aliases: ["open door free", "free door"], note: "Opens a door without spending movement.", refs: [{ book: "core", pages: "71" }, { book: "phaseline", pages: "30, 33" }, { book: "spearhead", pages: "72" }] },
 
@@ -2360,7 +2362,7 @@ window.BPRE_RULES_INDEX = {
     { term: "Explosions", aliases: ["explosion", "blast", "area of effect", "radius"], note: "Who is hit, cover bonus and doors destroyed.", refs: [{ book: "core", pages: "28, 31, 38" }] },
     { term: "Grenadier", aliases: ["grenade launcher", "40mm", "assault grenadier", "merc grenadier"], note: "Fires a grenade in place of an attack.", refs: [{ book: "phaseline", pages: "19, 31, 34" }] },
     { term: "S-Vest", aliases: ["suicide vest", "suicide bomber", "detonate"], note: "Detonates in the Maneuver Phase and hits everyone within 2\".", refs: [{ book: "core", pages: "72" }, { book: "phaseline", pages: "33" }] },
-    { term: "Last Stand Activation", aliases: ["last stand"], note: "Campaign edge defence. A dying unit gets a final move and blast.", refs: [{ book: "spearhead", pages: "38" }] },
+    { term: "Last Stand Activation", aliases: ["last stand"], note: "Campaign edge and Combat Patrol defense. A dying unit gets a final move and blast.", refs: [{ book: "spearhead", pages: "38, 47" }] },
 
     // ---- Cards and tokens ----
     { term: "Intervention cards", aliases: ["intervention", "hand", "hand of three", "cards"], note: "Single-use cards. Choose a hand of three.", refs: [{ book: "core", pages: "26, 36" }, { book: "phaseline", pages: "17" }] },
@@ -2375,8 +2377,8 @@ window.BPRE_RULES_INDEX = {
 
     // ---- Force building ----
     { term: "Capability Points", aliases: ["CP", "points", "points limit", "force building", "kill team"], note: "What each unit costs. The Tasking sets the limit.", refs: [{ book: "core", pages: "24, 26, 36" }] },
-    { term: "Per 100 CP limits", aliases: ["limitations", "one per 100", "unit limits", "per 100 points"], note: "Some units are capped by how many points you field.", refs: [{ book: "core", pages: "26, 68, 70, 74" }, { book: "phaseline", pages: "31-32, 34" }, { book: "spearhead", pages: "70, 73-74, 77" }] },
-    { term: "Shurta limit", aliases: ["Muhtasib ratio", "four Shurta"], note: "Shurta need a Muhtasib, four for each.", refs: [{ book: "core", pages: "73" }, { book: "phaseline", pages: "37" }] },
+    { term: "Per 100 CP limits", aliases: ["limitations", "one per 100", "unit limits", "per 100 points"], note: "Some units are capped by how many points you field.", refs: [{ book: "core", pages: "26, 68, 70, 74" }, { book: "phaseline", pages: "31-32, 34, 36" }, { book: "spearhead", pages: "70, 73-74, 77" }] },
+    { term: "Shurta limit", aliases: ["Muhtasib ratio", "four Shurta"], note: "Shurta need a Muhtasib, four for each.", refs: [{ book: "core", pages: "73" }, { book: "phaseline", pages: "36-37" }] },
     { term: "Faction restrictions", aliases: ["allies", "ally", "Aayari and SPEAR", "SPEAR never with Aayari", "alliances"], note: "Who may be fielded with whom.", refs: [{ book: "spearhead", pages: "30, 74-76" }] },
     { term: "Respirators", aliases: ["respirator", "CB respirator", "chlorine", "chlorine gas", "gas"], note: "+7 to chlorine saves. Cost and eligibility vary by faction.", refs: [{ book: "spearhead", pages: "31" }] },
     { term: "Specialist Reserve", aliases: ["specialist units", "reserve", "specialist reserve units"], note: "350 CP of specialists for a campaign.", refs: [{ book: "spearhead", pages: "37" }] },
@@ -2396,14 +2398,14 @@ window.BPRE_RULES_INDEX = {
     { term: "ESM Site", aliases: ["electronic support measures", "shaping objective"], note: "Shaping objective for electronic warfare.", refs: [{ book: "spearhead", pages: "45" }] },
     { term: "Combat Patrol", aliases: ["patrol", "200 CP"], note: "Smaller tasking. 200 CP a side.", refs: [{ book: "spearhead", pages: "47" }] },
     { term: "Degradation cards", aliases: ["degradation", "persistent damage", "destroyed structures"], note: "Persistent destruction that changes the map.", refs: [{ book: "spearhead", pages: "34, 37-38" }] },
-    { term: "Sarin attack", aliases: ["sarin", "gas attack", "chlorine gas release"], note: "Special degradation card. Ignore it in a one-off game.", refs: [{ book: "spearhead", pages: "34, 37-38" }] },
+    { term: "Sarin attack", aliases: ["sarin", "gas attack"], note: "Special degradation card. Ignore it in a one-off game.", refs: [{ book: "spearhead", pages: "34, 37-38" }] },
     { term: "Campaign", aliases: ["spearhead campaign", "campaign map", "7 map", "9 map", "limit of advance"], note: "Linked taskings on a shifting front. Up to 20 taskings.", refs: [{ book: "spearhead", pages: "36-38" }] },
     { term: "Spot report", aliases: ["record sheet", "destroyed structures", "mission points"], note: "End of tasking bookkeeping.", refs: [{ book: "spearhead", pages: "37-38" }] },
 
     // ---- Factions ----
-    { term: "Crisis Troop Scorch", aliases: ["CTS", "Scorch", "Cold Harbor", "Cold Harbor contractors"], note: "Cold Harbor special operations contractors.", refs: [{ book: "core", pages: "24, 68-71" }, { book: "spearhead", pages: "9" }] },
+    { term: "Crisis Troop Scorch", aliases: ["CTS", "Scorch", "Cold Harbor", "Cold Harbor contractors"], note: "Cold Harbor special operations contractors.", refs: [{ book: "core", pages: "24, 68-71" }, { book: "phaseline", pages: "30-32" }, { book: "spearhead", pages: "9, 73" }] },
     { term: "Aayari Network", aliases: ["Aayari Guard", "Aayari", "jihadist network"], note: "Fundamentalist fighters. Muhtasib and Shurta.", refs: [{ book: "core", pages: "72-73" }, { book: "phaseline", pages: "33, 36-37" }] },
-    { term: "Hongbin", aliases: ["Hongbin Alloy", "mercenaries", "Chinese mercenaries"], note: "Funded mercenaries and proxies.", refs: [{ book: "core", pages: "74-75" }, { book: "spearhead", pages: "9" }] },
+    { term: "Hongbin", aliases: ["Hongbin Alloy", "mercenaries", "Chinese mercenaries"], note: "Funded mercenaries and proxies.", refs: [{ book: "core", pages: "74-75" }, { book: "phaseline", pages: "34" }, { book: "spearhead", pages: "9, 77" }] },
     { term: "Nitto", aliases: ["00 Unit", "00 Unit Nitto", "Awbari Border Protection"], note: "Border protection commandos, fieldable alone or with CTS.", refs: [{ book: "spearhead", pages: "14-15, 30, 70-72" }] },
     { term: "SPEAR Brigade", aliases: ["SPEAR", "Qasran SPEAR", "Hongbin Kinetic Forces"], note: "Qasran special mission unit. Never with the Aayari.", refs: [{ book: "spearhead", pages: "9-11, 30, 74-76" }] },
     { term: "Qasra", aliases: ["Qasran", "Awbari", "Sanhaja", "Jadid Salient", "setting", "lore", "background", "war"], note: "The war and its setting.", refs: [{ book: "spearhead", pages: "7-9, 18-19" }] },
@@ -2419,8 +2421,8 @@ window.BPRE_RULES_INDEX = {
     { term: "Assault Tech", aliases: ["CTS Assault Tech", "kinetic UAS integrator"], note: "Calls Fires on any friendly's sight line. Redirect roll.", refs: [{ book: "spearhead", pages: "73" }] },
 
     // ---- Units: Nitto ----
-    { term: "Systems Operator (Nitto)", aliases: ["Nitto Sysop", "Swarm Controller", "Quadrotor", "loitering munitions"], note: "Two Quadrotor Fires cards. Swarm Controller attacks.", refs: [{ book: "spearhead", pages: "70" }] },
-    { term: "Nitto Rifleman", aliases: ["Rifleman"], note: "Follow-up shot when a friend misses.", refs: [{ book: "spearhead", pages: "71" }] },
+    { term: "Systems Operator (Nitto)", aliases: ["Nitto Sysop", "Quadrotor", "loitering munitions"], note: "Two Quadrotor Fires cards. Glint. Multiplier doubles Swarm Controller strikes.", refs: [{ book: "spearhead", pages: "70" }] },
+    { term: "Nitto Rifleman", aliases: ["Rifleman"], note: "A friend can take a follow-up shot when the Rifleman misses.", refs: [{ book: "spearhead", pages: "71" }] },
     { term: "Nitto Pointman", aliases: ["Pointman", "breacher"], note: "Door opener and breacher.", refs: [{ book: "spearhead", pages: "72" }] },
 
     // ---- Units: Hongbin ----
@@ -2437,7 +2439,7 @@ window.BPRE_RULES_INDEX = {
     { term: "Assistant PKM Gunner", aliases: ["Shurta assistant", "assistant gunner"], note: "Pairs with a PKM Gunner for more attacks.", refs: [{ book: "phaseline", pages: "37" }] },
 
     // ---- Units: SPEAR ----
-    { term: "Systems Operator (SPEAR)", aliases: ["SPEAR Sysop", "Cognitive Jammers", "quadrotors"], note: "Two Quadrotor cards. Calls Fires on a friend's line of sight.", refs: [{ book: "spearhead", pages: "74" }] },
+    { term: "Systems Operator (SPEAR)", aliases: ["SPEAR Sysop", "Cognitive Jammers", "Swarm Controller", "quadrotors"], note: "Two Quadrotor cards. Calls Fires on a friend's line of sight.", refs: [{ book: "spearhead", pages: "74" }] },
     { term: "SPEAR Marksman", aliases: ["Marksman"], note: "Two Direct Fire activations. Smaller Immediate Action penalty.", refs: [{ book: "spearhead", pages: "75" }] },
     { term: "SPEAR Assaulter", aliases: ["Assaulter"], note: "Breaches doors and throws frags.", refs: [{ book: "spearhead", pages: "76" }] }
   ]
@@ -3155,6 +3157,8 @@ window.BPRE_RULES_INDEX = {
       $('#nav-' + id).setAttribute('aria-selected', String(id === v));
     });
     document.body.setAttribute('data-view', v);
+    var tab = $('#nav-' + v), strip = tab.parentNode;
+    strip.scrollLeft = tab.offsetLeft - strip.offsetLeft - (strip.clientWidth - tab.offsetWidth) / 2;
     if (v === 'intro') { renderIntro(); storage.set(LS_INTRO, true); }
     if (v === 'starters') renderStarters();
     if (v === 'units') renderUnitGuide();
@@ -3926,19 +3930,31 @@ window.BPRE_RULES_INDEX = {
     Array.prototype.forEach.call(document.querySelectorAll('[data-standalone]'), function (el) { el.hidden = true; });
   }
 
-  // Load a roster from a share link (#BPRE2.xxxx).
-  if (location.hash.indexOf('BPRE2.') !== -1) {
+  // Load a roster from a share link (#BPRE2.xxxx), on first load or when a
+  // link is put into the address bar of an open tab.
+  function loadShared() {
+    if (location.hash.indexOf('BPRE2.') === -1) return false;
+    var loaded = false;
     try {
       var fromLink = decodeRoster(decodeURIComponent(location.hash.slice(1)));
       fromLink.id = uid();
-      var prev = clone(state);
-      state = fromLink;
-      setTimeout(function () { toast('Loaded a shared force.', prev); }, 0);
-    } catch (e) { /* ignore a bad link */ }
+      ui.dep = 'main';
+      replaceState(fromLink, 'Loaded a shared force.');
+      loaded = true;
+    } catch (e) { toast('That share link could not be read.'); }
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* ignore */ }
+    return loaded;
   }
+  loadShared();
 
   applyTheme(currentTheme());
+  // On phones the top bar scrolls away but the section tabs stay (see style.css).
+  function measureHead() {
+    document.documentElement.style.setProperty('--head-h', $('.topbar-inner').offsetHeight + 'px');
+  }
+  measureHead();
+  window.addEventListener('resize', measureHead);
+  if (window.ResizeObserver) new ResizeObserver(measureHead).observe($('.topbar-inner'));
   $('#ref-search').addEventListener('input', renderReference);
   $('#rules-search').addEventListener('input', renderRulesIndex);
   $('#units-search').addEventListener('input', renderUnitGuide);
@@ -3946,6 +3962,10 @@ window.BPRE_RULES_INDEX = {
   if (VIEWS.indexOf(startView) === -1) startView = (IN && !storage.get(LS_INTRO, false) && !modelCount(state)) ? 'intro' : 'build';
   setView(startView, true);
   window.addEventListener('hashchange', function () {
+    if (location.hash.indexOf('BPRE2.') !== -1) {
+      if (loadShared()) setView('build');
+      return;
+    }
     var h = (location.hash || '').replace('#', '');
     if (VIEWS.indexOf(h) !== -1 && h !== ui.view) setView(h);
   });

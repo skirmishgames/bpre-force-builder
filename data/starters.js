@@ -203,7 +203,7 @@ window.BPRE_STARTERS = [
   },
   {
     id: "hongbin-pl-line",
-    name: "Hongbin Phase Line Defence",
+    name: "Hongbin Phase Line Defense",
     faction: "hongbin", mode: "phaseline", points: 200,
     style: "Balanced",
     blurb: "An Enabler and a PKM Gunner behind a screen of cheap Mercs, with Merc Grenadiers to clear rooms. Each wave adds more Mercs and another heavy hitter.",

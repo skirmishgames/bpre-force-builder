@@ -17,28 +17,20 @@ Forces save to your browser. You can copy a force as text for Discord or email, 
 
 ## Use it
 
-Once GitHub Pages is on (see below), the app lives at:
-
-```
-https://justadude-g.github.io/bpre-force-builder/
-```
+The app is at <https://bpre.skirmishgames.app/>.
 
 To run it offline, download `dist/bpre-force-builder.html` and open it. It is the whole app in one file. The faction art is the exception: the single file loads it from the live site, so it only shows when you are online.
 
-## Put it on GitHub
+## Publishing changes
 
-1. The repository is [justadude-g/bpre-force-builder](https://github.com/justadude-g/bpre-force-builder). For a fork or a fresh copy, create an empty public repository (no README, .gitignore or license).
-2. Upload the contents of this folder. Either drag the files into the GitHub web page ("uploading an existing file"), or from a terminal:
-   ```sh
-   cd bpre-force-builder
-   git init -b main
-   git add -A
-   git commit -m "Initial release"
-   git remote add origin https://github.com/justadude-g/bpre-force-builder.git
-   git push -u origin main
-   ```
-3. In the repository go to **Settings → Pages**. Under "Build and deployment" choose **Deploy from a branch**, branch `main`, folder `/ (root)`, and save. The site is live a minute or two later.
-4. Open `data/data.js`, set `repoUrl` to your repository's URL and commit. The app then links people to the issue form when they spot a mistake.
+The repository is [justadude-g/bpre-force-builder](https://github.com/justadude-g/bpre-force-builder). GitHub Pages serves the `main` branch, with the custom domain set in `CNAME`. Before you commit, run:
+
+```sh
+node tools/validate-data.mjs
+node tools/build-single.mjs
+```
+
+Then commit and push. The live site updates a minute or two later.
 
 ## Files
 
@@ -77,7 +69,7 @@ Each card has a `text` field that the app shows when a player taps **Full effect
 
 ## Permission and credits
 
-A community tool for the Black Powder Red Earth Patreon, made with permission from Echelon Software. Black Powder Red Earth and all related names, marks and art belong to Echelon Software. The art in `assets/art/` is Echelon Software's and is not covered by this repository's licence. Buy the game: [blackpowderredearth.com](https://blackpowderredearth.com/).
+A community tool for the Black Powder Red Earth Patreon, made with permission from Echelon Software. Black Powder Red Earth and all related names, marks and art belong to Echelon Software. The art in `assets/art/` is Echelon Software's and is not covered by this repository's license. Buy the game: [blackpowderredearth.com](https://www.blackpowderredearth.com/28mm.php).
 
 ## Contact
 

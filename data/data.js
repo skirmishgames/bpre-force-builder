@@ -13,7 +13,7 @@
  * rules text from the books or cards into this file.
  */
 window.BPRE_DATA = {
-  version: "2026-11-03",
+  version: "2026-12-24",
   pointsLabel: "CP",
   // Set this to your GitHub repo URL so the app can link to issues.
   repoUrl: "https://github.com/justadude-g/bpre-force-builder",
@@ -54,7 +54,7 @@ window.BPRE_DATA = {
     {
       id: "phaseline",
       name: "Phase Line",
-      blurb: "Multi-storey close combat. Reinforcements arrive as each phase line falls. Turn limit 14.",
+      blurb: "Multi-story close combat. Reinforcements arrive as each phase line falls. Turn limit 14.",
       presets: [
         { points: 200, label: "Initial deployment" }
       ],
@@ -233,7 +233,7 @@ window.BPRE_DATA = {
 
     // Phase Line Fires
     { id: "plf-sensor-fuzed", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "Sensor Fuzed Munition", factions: ["cts"], notes: "Two 3\" target points.", text: "Pick two target points. Roll 2D10 for one exterior unit whose base is at least partly within 3\" of them; on 5 or more it dies outright with no save. Then two 2\" explosions land, each scattering up to 3\" from its target point using the Radial Template. Gone for the rest of the Night Raid." },
-    { id: "plf-hesh", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "HESH Rounds", factions: ["aayari"], notes: "Hits one structure.", text: "Pick one structure. Every unit inside it or within 2\" of it is killed or rolls a save. Survivors on upper storeys drop to the first storey, repositioned by their owner only if they would end up inside a wall. Mark the structure with a face-down Tactical Exploitation token: for the rest of the tasking its inside walls are waist-high cover, its stairwells are impassable full-height walls, and all its doors are destroyed. Gone for the rest of the Night Raid." },
+    { id: "plf-hesh", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "HESH Rounds", factions: ["aayari"], notes: "Hits one structure.", text: "Pick one structure. Every unit inside it or within 2\" of it is killed or rolls a save. Survivors on upper stories drop to the first story, repositioned by their owner only if they would end up inside a wall. Mark the structure with a face-down Tactical Exploitation token: for the rest of the tasking its inside walls are waist-high cover, its stairwells are impassable full-height walls, and all its doors are destroyed. Gone for the rest of the Night Raid." },
     { id: "plf-drone-swarm", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "Drone Swarm", notes: "Two 3\" explosions.", text: "Pick two target points and scatter each with the Radial Template, then resolve two 3\" explosions at each point. Gone for the rest of the Night Raid." },
     { id: "plf-chlorine", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "Chlorine Gas", notes: "Chemical exposure for every unit.", text: "Every unit on the battlespace rolls 2D10 for exposure. 2 to 8: the unit dies, no save. 9 to 17: it takes an exposure token (use a face-down ACT chit). 18 or more: no effect. Each exposure token gives -2\" movement and -2 to attack and save rolls, to a minimum of 0. A respirator adds +7 to the exposure roll. Gone for the rest of the Night Raid." },
     { id: "plf-gps-mortars", type: "fires", set: "phaseline", subtype: "Phase Line Fires", slot: true, name: "GPS-Guided Mortars", notes: "Seven frag tokens.", text: "Place seven Frag tokens on exterior points anywhere on the battlespace, then roll straight away to scatter each one and resolve a 2\" explosion for each. Gone for the rest of the Night Raid." },
@@ -263,7 +263,7 @@ window.BPRE_DATA = {
     { id: "int-return-to-sender", type: "intervention", set: "phaseline", name: "Return to Sender", notes: "Relocate a frag chit.", text: "Play when one of your units moves onto a Frag chit in the Maneuver Phase. Move the chit to any point in the unit's line of sight up to 3\" away. It then works as normal, exploding with dispersion at the start of the Finishing Phase. Then discard." },
     { id: "int-hell-for-heroes", type: "intervention", set: "phaseline", name: "Hell Is for Heroes", notes: "Charge a frag chit.", text: "Play when one of your units moves onto a Frag chit in the Maneuver Phase. The unit can no longer attack this activation, but can maneuver up to 4\" whatever it has already moved, and must explode with a 2\" radius when the activation ends, even if an Immediate Action kills it first. Then discard." },
     { id: "int-target-of-opportunity", type: "intervention", set: "phaseline", name: "Target of Opportunity", notes: "Attack twice this activation.", text: "Play when one of your units activates in the Maneuver Phase. It can attack twice this activation, but cannot attack again for the rest of the turn, including Finishing attacks and attacks from Intervention cards. Discard at the end of the activation." },
-    { id: "int-defilade", type: "intervention", set: "phaseline", name: "Defilade", notes: "Penalise a Direct Fire attack.", text: "Play when an enemy declares an obstructed line-of-sight attack on one of your units in the Direct Fire Phase. The attacker loses the Direct Fire +1 and takes -2 instead. Discard once the attack is resolved." },
+    { id: "int-defilade", type: "intervention", set: "phaseline", name: "Defilade", notes: "Penalize a Direct Fire attack.", text: "Play when an enemy declares an obstructed line-of-sight attack on one of your units in the Direct Fire Phase. The attacker loses the Direct Fire +1 and takes -2 instead. Discard once the attack is resolved." },
     { id: "int-3-second-rule", type: "intervention", set: "phaseline", name: "3 Second Rule", notes: "Unstagger an adjacent friendly.", text: "Play when a friendly unit is active in the Maneuver Phase, has not attacked yet, and is touching a staggered friendly unit. The staggered unit stands back up, both units take ACT chits, and the active unit's activation ends. Then discard." },
 
     // Core Set Special Intervention (earned, not chosen at muster).

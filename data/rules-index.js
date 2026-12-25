@@ -51,7 +51,7 @@ window.BPRE_RULES_INDEX = {
     { term: "CQB", aliases: ["close quarters battle", "5D10", "close-quarters"], note: "Five dice per attack, counting hits.", refs: [{ book: "phaseline", pages: "19, 30, 33" }] },
     { term: "Mortally wounded", aliases: ["mortal wound", "dying"], note: "A failed save leaves the unit alive until the end of the Finishing Phase.", refs: [{ book: "spearhead", pages: "70-72" }] },
     { term: "Crew served", aliases: ["crew-served", "PKM assistant", "assistant gunner"], note: "A PKM unit paired with an assistant fires more attacks.", refs: [{ book: "phaseline", pages: "19, 37" }, { book: "spearhead", pages: "77" }] },
-    { term: "Heavy machine guns", aliases: ["PKM", "fire for effect", "see through doors", "suppressive fire"], note: "Can shoot through closed doors and impose a save penalty.", refs: [{ book: "phaseline", pages: "19, 36" }, { book: "spearhead", pages: "31" }] },
+    { term: "Heavy machine guns", aliases: ["PKM", "fire for effect", "see through doors", "suppressive fire"], note: "Can shoot through closed doors and impose a save penalty.", refs: [{ book: "phaseline", pages: "19, 32, 36" }, { book: "spearhead", pages: "77" }] },
 
     // ---- Movement and line of sight ----
     { term: "Movement", aliases: ["move", "range of movement", "rotate"], note: "Move from the center of the base, rotating freely.", refs: [{ book: "core", pages: "37" }] },
@@ -63,8 +63,8 @@ window.BPRE_RULES_INDEX = {
     { term: "Waist-high cover", aliases: ["cover", "low cover", "barricade"], note: "Makes direct sight obstructed.", refs: [{ book: "core", pages: "31, 37" }] },
     { term: "Doors", aliases: ["door", "open door", "close door", "doorway", "breach", "destroy door"], note: "3\" to open or close. Closed doors block sight.", refs: [{ book: "core", pages: "31-32" }, { book: "phaseline", pages: "19" }] },
     { term: "Stairwell", aliases: ["stairs", "stairways", "floors"], note: "Visible from both levels and blocks movement.", refs: [{ book: "phaseline", pages: "18" }] },
-    { term: "Elevation", aliases: ["overwatch", "windows", "upper floor", "story", "storey", "shooting up"], note: "Windows limit sight and each level up costs a modifier.", refs: [{ book: "phaseline", pages: "18" }] },
-    { term: "Glint", aliases: ["call for fire", "call down fires"], note: "Call a Fires card in the Maneuver Phase without ending the move.", refs: [{ book: "core", pages: "37, 68" }, { book: "spearhead", pages: "43, 70" }] },
+    { term: "Elevation", aliases: ["overwatch", "windows", "upper floor", "story", "story", "shooting up"], note: "Windows limit sight and each level up costs a modifier.", refs: [{ book: "phaseline", pages: "18" }] },
+    { term: "Glint", aliases: ["call for fire", "call down fires"], note: "Call a Fires card in the Maneuver Phase without ending the move.", refs: [{ book: "core", pages: "37, 68, 74" }, { book: "spearhead", pages: "43, 70, 73" }] },
     { term: "Breaching a door", aliases: ["breacher", "pointman", "door explosion"], note: "Spend 4\" to destroy a door with a 2\" blast.", refs: [{ book: "spearhead", pages: "72, 76" }] },
     { term: "Doorkicker", aliases: ["open door free", "free door"], note: "Opens a door without spending movement.", refs: [{ book: "core", pages: "71" }, { book: "phaseline", pages: "30, 33" }, { book: "spearhead", pages: "72" }] },
 
@@ -74,7 +74,7 @@ window.BPRE_RULES_INDEX = {
     { term: "Explosions", aliases: ["explosion", "blast", "area of effect", "radius"], note: "Who is hit, cover bonus and doors destroyed.", refs: [{ book: "core", pages: "28, 31, 38" }] },
     { term: "Grenadier", aliases: ["grenade launcher", "40mm", "assault grenadier", "merc grenadier"], note: "Fires a grenade in place of an attack.", refs: [{ book: "phaseline", pages: "19, 31, 34" }] },
     { term: "S-Vest", aliases: ["suicide vest", "suicide bomber", "detonate"], note: "Detonates in the Maneuver Phase and hits everyone within 2\".", refs: [{ book: "core", pages: "72" }, { book: "phaseline", pages: "33" }] },
-    { term: "Last Stand Activation", aliases: ["last stand"], note: "Campaign edge defence. A dying unit gets a final move and blast.", refs: [{ book: "spearhead", pages: "38" }] },
+    { term: "Last Stand Activation", aliases: ["last stand"], note: "Campaign edge and Combat Patrol defense. A dying unit gets a final move and blast.", refs: [{ book: "spearhead", pages: "38, 47" }] },
 
     // ---- Cards and tokens ----
     { term: "Intervention cards", aliases: ["intervention", "hand", "hand of three", "cards"], note: "Single-use cards. Choose a hand of three.", refs: [{ book: "core", pages: "26, 36" }, { book: "phaseline", pages: "17" }] },
@@ -89,8 +89,8 @@ window.BPRE_RULES_INDEX = {
 
     // ---- Force building ----
     { term: "Capability Points", aliases: ["CP", "points", "points limit", "force building", "kill team"], note: "What each unit costs. The Tasking sets the limit.", refs: [{ book: "core", pages: "24, 26, 36" }] },
-    { term: "Per 100 CP limits", aliases: ["limitations", "one per 100", "unit limits", "per 100 points"], note: "Some units are capped by how many points you field.", refs: [{ book: "core", pages: "26, 68, 70, 74" }, { book: "phaseline", pages: "31-32, 34" }, { book: "spearhead", pages: "70, 73-74, 77" }] },
-    { term: "Shurta limit", aliases: ["Muhtasib ratio", "four Shurta"], note: "Shurta need a Muhtasib, four for each.", refs: [{ book: "core", pages: "73" }, { book: "phaseline", pages: "37" }] },
+    { term: "Per 100 CP limits", aliases: ["limitations", "one per 100", "unit limits", "per 100 points"], note: "Some units are capped by how many points you field.", refs: [{ book: "core", pages: "26, 68, 70, 74" }, { book: "phaseline", pages: "31-32, 34, 36" }, { book: "spearhead", pages: "70, 73-74, 77" }] },
+    { term: "Shurta limit", aliases: ["Muhtasib ratio", "four Shurta"], note: "Shurta need a Muhtasib, four for each.", refs: [{ book: "core", pages: "73" }, { book: "phaseline", pages: "36-37" }] },
     { term: "Faction restrictions", aliases: ["allies", "ally", "Aayari and SPEAR", "SPEAR never with Aayari", "alliances"], note: "Who may be fielded with whom.", refs: [{ book: "spearhead", pages: "30, 74-76" }] },
     { term: "Respirators", aliases: ["respirator", "CB respirator", "chlorine", "chlorine gas", "gas"], note: "+7 to chlorine saves. Cost and eligibility vary by faction.", refs: [{ book: "spearhead", pages: "31" }] },
     { term: "Specialist Reserve", aliases: ["specialist units", "reserve", "specialist reserve units"], note: "350 CP of specialists for a campaign.", refs: [{ book: "spearhead", pages: "37" }] },
@@ -110,14 +110,14 @@ window.BPRE_RULES_INDEX = {
     { term: "ESM Site", aliases: ["electronic support measures", "shaping objective"], note: "Shaping objective for electronic warfare.", refs: [{ book: "spearhead", pages: "45" }] },
     { term: "Combat Patrol", aliases: ["patrol", "200 CP"], note: "Smaller tasking. 200 CP a side.", refs: [{ book: "spearhead", pages: "47" }] },
     { term: "Degradation cards", aliases: ["degradation", "persistent damage", "destroyed structures"], note: "Persistent destruction that changes the map.", refs: [{ book: "spearhead", pages: "34, 37-38" }] },
-    { term: "Sarin attack", aliases: ["sarin", "gas attack", "chlorine gas release"], note: "Special degradation card. Ignore it in a one-off game.", refs: [{ book: "spearhead", pages: "34, 37-38" }] },
+    { term: "Sarin attack", aliases: ["sarin", "gas attack"], note: "Special degradation card. Ignore it in a one-off game.", refs: [{ book: "spearhead", pages: "34, 37-38" }] },
     { term: "Campaign", aliases: ["spearhead campaign", "campaign map", "7 map", "9 map", "limit of advance"], note: "Linked taskings on a shifting front. Up to 20 taskings.", refs: [{ book: "spearhead", pages: "36-38" }] },
     { term: "Spot report", aliases: ["record sheet", "destroyed structures", "mission points"], note: "End of tasking bookkeeping.", refs: [{ book: "spearhead", pages: "37-38" }] },
 
     // ---- Factions ----
-    { term: "Crisis Troop Scorch", aliases: ["CTS", "Scorch", "Cold Harbor", "Cold Harbor contractors"], note: "Cold Harbor special operations contractors.", refs: [{ book: "core", pages: "24, 68-71" }, { book: "spearhead", pages: "9" }] },
+    { term: "Crisis Troop Scorch", aliases: ["CTS", "Scorch", "Cold Harbor", "Cold Harbor contractors"], note: "Cold Harbor special operations contractors.", refs: [{ book: "core", pages: "24, 68-71" }, { book: "phaseline", pages: "30-32" }, { book: "spearhead", pages: "9, 73" }] },
     { term: "Aayari Network", aliases: ["Aayari Guard", "Aayari", "jihadist network"], note: "Fundamentalist fighters. Muhtasib and Shurta.", refs: [{ book: "core", pages: "72-73" }, { book: "phaseline", pages: "33, 36-37" }] },
-    { term: "Hongbin", aliases: ["Hongbin Alloy", "mercenaries", "Chinese mercenaries"], note: "Funded mercenaries and proxies.", refs: [{ book: "core", pages: "74-75" }, { book: "spearhead", pages: "9" }] },
+    { term: "Hongbin", aliases: ["Hongbin Alloy", "mercenaries", "Chinese mercenaries"], note: "Funded mercenaries and proxies.", refs: [{ book: "core", pages: "74-75" }, { book: "phaseline", pages: "34" }, { book: "spearhead", pages: "9, 77" }] },
     { term: "Nitto", aliases: ["00 Unit", "00 Unit Nitto", "Awbari Border Protection"], note: "Border protection commandos, fieldable alone or with CTS.", refs: [{ book: "spearhead", pages: "14-15, 30, 70-72" }] },
     { term: "SPEAR Brigade", aliases: ["SPEAR", "Qasran SPEAR", "Hongbin Kinetic Forces"], note: "Qasran special mission unit. Never with the Aayari.", refs: [{ book: "spearhead", pages: "9-11, 30, 74-76" }] },
     { term: "Qasra", aliases: ["Qasran", "Awbari", "Sanhaja", "Jadid Salient", "setting", "lore", "background", "war"], note: "The war and its setting.", refs: [{ book: "spearhead", pages: "7-9, 18-19" }] },
@@ -133,8 +133,8 @@ window.BPRE_RULES_INDEX = {
     { term: "Assault Tech", aliases: ["CTS Assault Tech", "kinetic UAS integrator"], note: "Calls Fires on any friendly's sight line. Redirect roll.", refs: [{ book: "spearhead", pages: "73" }] },
 
     // ---- Units: Nitto ----
-    { term: "Systems Operator (Nitto)", aliases: ["Nitto Sysop", "Swarm Controller", "Quadrotor", "loitering munitions"], note: "Two Quadrotor Fires cards. Swarm Controller attacks.", refs: [{ book: "spearhead", pages: "70" }] },
-    { term: "Nitto Rifleman", aliases: ["Rifleman"], note: "Follow-up shot when a friend misses.", refs: [{ book: "spearhead", pages: "71" }] },
+    { term: "Systems Operator (Nitto)", aliases: ["Nitto Sysop", "Quadrotor", "loitering munitions"], note: "Two Quadrotor Fires cards. Glint. Multiplier doubles Swarm Controller strikes.", refs: [{ book: "spearhead", pages: "70" }] },
+    { term: "Nitto Rifleman", aliases: ["Rifleman"], note: "A friend can take a follow-up shot when the Rifleman misses.", refs: [{ book: "spearhead", pages: "71" }] },
     { term: "Nitto Pointman", aliases: ["Pointman", "breacher"], note: "Door opener and breacher.", refs: [{ book: "spearhead", pages: "72" }] },
 
     // ---- Units: Hongbin ----
@@ -151,7 +151,7 @@ window.BPRE_RULES_INDEX = {
     { term: "Assistant PKM Gunner", aliases: ["Shurta assistant", "assistant gunner"], note: "Pairs with a PKM Gunner for more attacks.", refs: [{ book: "phaseline", pages: "37" }] },
 
     // ---- Units: SPEAR ----
-    { term: "Systems Operator (SPEAR)", aliases: ["SPEAR Sysop", "Cognitive Jammers", "quadrotors"], note: "Two Quadrotor cards. Calls Fires on a friend's line of sight.", refs: [{ book: "spearhead", pages: "74" }] },
+    { term: "Systems Operator (SPEAR)", aliases: ["SPEAR Sysop", "Cognitive Jammers", "Swarm Controller", "quadrotors"], note: "Two Quadrotor cards. Calls Fires on a friend's line of sight.", refs: [{ book: "spearhead", pages: "74" }] },
     { term: "SPEAR Marksman", aliases: ["Marksman"], note: "Two Direct Fire activations. Smaller Immediate Action penalty.", refs: [{ book: "spearhead", pages: "75" }] },
     { term: "SPEAR Assaulter", aliases: ["Assaulter"], note: "Breaches doors and throws frags.", refs: [{ book: "spearhead", pages: "76" }] }
   ]

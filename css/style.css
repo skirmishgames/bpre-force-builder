@@ -478,7 +478,8 @@ button, input, textarea { font: inherit; color: inherit; }
 .slot-btns { display: flex; gap: 6px; }
 .pick-btn.swap { border-style: dashed; }
 @media (max-width: 640px) {
-  .topbar { position: static; }
+  .topbar { top: calc(env(safe-area-inset-top, 0px) - var(--head-h, 0px)); }
+  .topbar:has(.saved-panel:not([hidden])) { position: static; }
   body::before { display: none; }
   .layout { padding-block: 14px 24px; gap: 18px; }
   .builder { gap: 24px; }
@@ -503,7 +504,7 @@ button, input, textarea { font: inherit; color: inherit; }
   .game-card { padding: 10px; min-height: 0; }
   .game-card .card-name { font-size: 16px; }
   .game-card .card-foot { flex-wrap: wrap; }
-  .summary { scroll-margin-top: 8px; }
+  .summary, .step { scroll-margin-top: 56px; }
   .sheet-actions .btn { flex: 1 1 calc(50% - 6px); }
   .footer { padding-block-end: calc(84px + env(safe-area-inset-bottom, 0px)); }
 }
@@ -870,7 +871,7 @@ a.btn { text-decoration: none; color: inherit; }
 
 /* Sticky top bar is about 110px tall on desktop, so jump targets clear it. */
 .faction-ref, .starter { scroll-margin-top: 124px; }
-@media (max-width: 640px) { .faction-ref, .starter { scroll-margin-top: 12px; } }
+@media (max-width: 640px) { .faction-ref, .starter { scroll-margin-top: 56px; } }
 
 /* Factions page */
 .bloc-col { border-top: 3px solid var(--line); }
